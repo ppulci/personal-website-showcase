@@ -1,0 +1,285 @@
+/* ---------- Hero ---------- */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 32px;
+  padding-bottom: var(--section-gap);
+}
+
+@media (min-width: 860px) {
+  .hero {
+    flex-direction: row;
+    align-items: center;
+    gap: 48px;
+    padding-top: 72px;
+    padding-bottom: 64px;
+  }
+}
+
+.heroText {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@media (min-width: 720px) {
+  .heroText {
+    gap: 24px;
+  }
+}
+
+.heroText :global(.lead) {
+  max-width: 560px;
+}
+
+.heroLabel {
+  font-family: var(--font-mono);
+  font-size: var(--label-mono);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.heroTitle {
+  font-size: var(--h1-home);
+  line-height: 1.12;
+}
+
+@media (min-width: 720px) {
+  .heroTitle {
+    line-height: 1.08;
+  }
+}
+
+.heroActions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.resumeLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+}
+
+@media (min-width: 720px) {
+  .heroActions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+  }
+}
+
+.photo {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: var(--radius-tray);
+}
+
+@media (min-width: 860px) {
+  .photo {
+    flex: 0 0 340px;
+    width: 340px;
+    height: 420px;
+  }
+}
+
+/* ---------- About ---------- */
+
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 860px) {
+  .about {
+    flex-direction: row;
+    gap: 64px;
+  }
+}
+
+@media (min-width: 860px) {
+  .aboutTitle {
+    flex: 0 0 280px;
+  }
+}
+
+.aboutText {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 680px;
+}
+
+/* ---------- Now band ---------- */
+
+.band {
+  margin-bottom: var(--section-gap);
+  padding: 36px var(--content-pad);
+  background: var(--band);
+  color: var(--band-text);
+}
+
+@media (min-width: 720px) {
+  .band {
+    padding-block: 64px;
+  }
+}
+
+.band :focus-visible {
+  outline-color: var(--band-label);
+}
+
+.bandInner {
+  max-width: calc(var(--content-max) - 2 * 40px);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (min-width: 720px) {
+  .bandInner {
+    gap: 28px;
+  }
+}
+
+.bandTitle {
+  color: var(--band-strong);
+}
+
+.bandMeta {
+  font-family: var(--font-mono);
+  font-size: var(--label-mono);
+  color: var(--band-muted);
+}
+
+.bandColumns {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (min-width: 720px) {
+  .bandColumns {
+    flex-direction: row;
+    gap: 40px;
+  }
+}
+
+.bandColumn {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--band-rule);
+  font-size: 16px;
+}
+
+@media (min-width: 720px) {
+  .bandColumn {
+    font-size: 17px;
+  }
+}
+
+.bandLabel {
+  font-family: var(--font-mono);
+  font-size: var(--label-mono);
+  font-weight: 400;
+  letter-spacing: var(--label-tracking);
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--band-label);
+}
+
+.bandLink {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--band-label);
+  font-weight: 500;
+}
+
+/* ---------- Featured projects ---------- */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (min-width: 720px) {
+  .stack {
+    gap: 28px;
+  }
+}
+
+.inlineLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.cards {
+  display: grid;
+  gap: 24px;
+}
+
+@media (min-width: 860px) {
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- Where I've worked ---------- */
+
+.roles {
+  border-bottom: 1px solid var(--border);
+}
+
+.role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 32px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+}
+
+.roleDates {
+  flex: 0 0 180px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.roleName {
+  flex: 1 1 320px;
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+@media (min-width: 720px) {
+  .roleName {
+    font-size: 21px;
+  }
+}
+
+.roleLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16px;
+}

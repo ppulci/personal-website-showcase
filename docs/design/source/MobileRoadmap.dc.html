@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roadmap on mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{text-underline-offset:3px}
+input,textarea{font-family:Inter,system-ui,sans-serif;font-size:17px;color:inherit}
+</style>
+</helmet>
+<div style="{{themeVars}};position:relative;width:390px;height:2440px;overflow:hidden;box-sizing:border-box;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.6;display:flex;flex-direction:column">
+
+<header style="display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px;flex:0 0 64px;box-sizing:border-box;padding:0 20px;border-bottom:1px solid var(--border);background:var(--bg)">
+<a href="Mobile.dc.html" style="font-family:Fraunces,Georgia,serif;font-size:20px;font-weight:600;color:var(--text);text-decoration:none">[Your Name]</a>
+<button type="button" onClick="{{toggleMenu}}" aria-expanded="{{ariaExpanded}}" aria-controls="mobile-menu" style="display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:1px solid var(--control-border);border-radius:8px;background:transparent;color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:16px;font-weight:500;cursor:pointer">
+<svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18"/></svg>
+<span>{{menuLabel}}</span>
+</button>
+</header>
+
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}">
+<nav id="mobile-menu" aria-label="Main" style="position:absolute;top:64px;left:0;right:0;z-index:10;box-sizing:border-box;padding:8px 20px 24px;background:var(--bg);border-bottom:1px solid var(--border);box-shadow:0 16px 32px var(--shadow);display:flex;flex-direction:column">
+<a href="Mobile.dc.html" style="display:flex;align-items:center;min-height:56px;border-bottom:1px solid var(--border);color:var(--text);font-size:19px;text-decoration:none">Home</a>
+<a href="MobileProjects.dc.html" style="display:flex;align-items:center;min-height:56px;border-bottom:1px solid var(--border);color:var(--text);font-size:19px;text-decoration:none">Projects</a>
+<a href="MobileRoadmap.dc.html" style="display:flex;align-items:center;min-height:56px;border-bottom:1px solid var(--border);color:var(--accent);font-weight:600;font-size:19px;text-decoration:none">Roadmap</a>
+<a href="MobileContact.dc.html" style="display:flex;align-items:center;min-height:56px;color:var(--text);font-size:19px;text-decoration:none">Contact</a>
+</nav>
+</sc-if>
+
+<main style="padding:32px 20px 48px;display:flex;flex-direction:column;gap:24px;gap:36px">
+<div style="display:flex;flex-direction:column;gap:14px">
+<p style="margin:0;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent)">Roadmap</p>
+<h1 style="margin:0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:34px;line-height:1.12;letter-spacing:-0.01em">What I'm up to, <em style="font-style:italic;color:var(--accent)">in order</em></h1>
+<p style="margin:0;font-size:17px">[A line on what lives here: roadmap first, then a dated log of releases, lessons, and life.]</p>
+</div>
+
+<section aria-labelledby="roadmap" style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
+<h2 id="roadmap" style="margin:0;font-family:Fraunces,Georgia,serif;font-size:28px;font-weight:600">Roadmap</h2>
+<span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;color:var(--muted);font-size:12px">Last updated [date]</span>
+</div>
+<div style="background:var(--tint);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px">
+<span style="align-self:flex-start;box-sizing:border-box;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;border-radius:4px;background:var(--accent);color:var(--on-accent);padding:3px 10px">In progress</span>
+<span style="font-weight:500">[Roadmap item]</span>
+<span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;color:var(--muted)">Target: [quarter]</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px">
+<span style="align-self:flex-start;box-sizing:border-box;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;border-radius:4px;border:1px solid var(--control-border);padding:2px 9px">Planned</span>
+<span style="font-weight:500">[Roadmap item]</span>
+<span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;color:var(--muted)">Target: [quarter]</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px">
+<span style="align-self:flex-start;box-sizing:border-box;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;border-radius:4px;border:1px dashed var(--control-border);color:var(--muted);padding:2px 9px">Paused</span>
+<span style="font-weight:500">[Roadmap item]</span>
+<span style="font-size:15px;color:var(--muted)">[One honest line on why.]</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px">
+<span style="align-self:flex-start;box-sizing:border-box;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;border-radius:4px;background:var(--tint);border:1px solid var(--accent);color:var(--accent);padding:2px 9px">Shipped</span>
+<span style="font-weight:500">[Roadmap item]</span>
+<a href="MobileProjects.dc.html" style="color:var(--accent);font-size:16px;min-height:44px;display:inline-flex;align-items:center">See the project</a>
+</div>
+</div>
+<a href="MobileRoadmap.dc.html" style="color:var(--accent);font-weight:500;min-height:44px;display:flex;align-items:center">Past roadmaps</a>
+</section>
+
+<article style="box-sizing:border-box;border-left:4px solid var(--accent);background:var(--surface);border-top:1px solid var(--border);border-right:1px solid var(--border);border-bottom:1px solid var(--border);border-radius:0 12px 12px 0;padding:20px;display:flex;flex-direction:column;gap:8px">
+<span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent)">Pinned</span>
+<h2 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:600;line-height:1.2">How I use AI, and where I don't</h2>
+<p style="margin:0;font-size:16px">[A short, honest note: where AI helps you, where you deliberately don't use it, and why you wrote this page yourself.]</p>
+</article>
+
+<section aria-labelledby="feed" style="display:flex;flex-direction:column;gap:16px">
+<h2 id="feed" style="margin:0;font-family:Fraunces,Georgia,serif;font-size:28px;font-weight:600">The log</h2>
+<div role="group" aria-label="Filter updates" style="display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:0 20px">
+<button type="button" onClick="{{pickAll}}" style="{{pillAll}}">All</button>
+<button type="button" onClick="{{pickProject}}" style="{{pillProject}}">Project</button>
+<button type="button" onClick="{{pickLearning}}" style="{{pillLearning}}">Learning</button>
+<button type="button" onClick="{{pickWork}}" style="{{pillWork}}">Work</button>
+<button type="button" onClick="{{pickLife}}" style="{{pillLife}}">Life</button>
+<button type="button" onClick="{{pickBack}}" style="{{pillBack}}">Looking back</button>
+</div>
+<div style="display:flex;flex-direction:column">
+<sc-if value="{{show.p1}}" hint-placeholder-val="{{true}}">
+<article style="display:flex;flex-direction:column;gap:8px;padding:22px 0;border-top:1px solid var(--border)">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+<span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;color:var(--muted)">[Date]</span>
+<span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;border:1px solid var(--tag-border);border-radius:4px;padding:2px 8px">Project</span>
+</div>
+<h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:600;line-height:1.2">[Release or dev update title]</h3>
+<p style="margin:0;font-size:16px">[Two or three sentences: what shipped, what broke, what is next.]</p>
+</article>
+</sc-if>
+<sc-if value="{{show.p2}}" hint-placeholder-val="{{true}}">
+<article style="display:flex;flex-direction:column;gap:8px;padding:22px 0;border-top:1px solid var(--border)">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+<span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;color:var(--muted)">[Date]</span>
+<span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;border:1px solid var(--tag-border);border-radius:4px;padding:2px 8px">Learning</span>
+</div>
+<h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:600;line-height:1.2">[Something you are picking up, or something that broke]</h3>
+<p style="margin:0;font-size:16px">[Short and blunt: what you tried, what failed, what worked.]</p>
+</article>
+</sc-if>
+<sc-if value="{{show.p3}}" hint-placeholder-val="{{true}}">
+<article style="display:flex;flex-direction:column;gap:8px;padding:22px 0;border-top:1px solid var(--border)">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+<span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;color:var(--muted)">[Date]</span>
+<span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;border:1px solid var(--tag-border);border-radius:4px;padding:2px 8px">Life</span>
+</div>
+<h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:600;line-height:1.2">[A hobby, a game, a book, a small story]</h3>
+<p style="margin:0;font-size:16px">[A few sentences in your own voice.]</p>
+</article>
+</sc-if>
+<sc-if value="{{show.p4}}" hint-placeholder-val="{{true}}">
+<article style="display:flex;flex-direction:column;gap:8px;padding:22px 0;border-top:1px solid var(--border)">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+<span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;color:var(--muted)">[Earlier date]</span>
+<span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;border:1px solid var(--tag-border);border-radius:4px;padding:2px 8px">Looking back</span>
+</div>
+<h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:600;line-height:1.2">[A retrospective on an older project]</h3>
+<p style="margin:0;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;color:var(--muted)">Written [real date], about [earlier date]</p>
+<p style="margin:0;font-size:16px">[What you remember, what you would do differently now.]</p>
+</article>
+</sc-if>
+<sc-if value="{{show.p5}}" hint-placeholder-val="{{true}}">
+<article style="display:flex;flex-direction:column;gap:8px;padding:22px 0;border-top:1px solid var(--border)">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+<span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;color:var(--muted)">[Date]</span>
+<span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;border:1px solid var(--tag-border);border-radius:4px;padding:2px 8px">Work</span>
+</div>
+<h3 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:600;line-height:1.2">[An NDA-safe lesson from work]</h3>
+<p style="margin:0;font-size:16px">[The lesson, with no proprietary detail.]</p>
+</article>
+</sc-if>
+</div>
+</section>
+</main>
+
+<footer style="margin-top:auto;border-top:1px solid var(--border);padding:28px 20px;display:flex;flex-direction:column;gap:6px;font-size:16px">
+<span style="font-family:Fraunces,Georgia,serif;font-size:20px;font-weight:600">[Your Name]</span>
+<a href="MobileContact.dc.html" style="color:var(--accent);min-height:44px;display:flex;align-items:center">[you@email.com]</a>
+<span style="color:var(--muted)">Built by hand. [Year].</span>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#05472A","options":["#05472A","#2F5D46","#1F4D3A"]},"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":2440}}'>
+class Component extends DCLogic {
+themeVars() {
+const dark = !!this.props.dark;
+const L = {"bg": "#FAF7F2", "text": "#22282A", "muted": "#3F4A45", "border": "#E4DED2", "surface": "#FFFDF9", "tint": "#EAF0EB", "tag-border": "#B4C8BF", "control-border": "#82A395", "on-accent": "#FAF7F2", "band": "#0E2A1F", "band-text": "#EDEAE3", "band-strong": "#FAF7F2", "band-muted": "#B4C8BF", "band-label": "#9CC9B0", "band-rule": "#2F5D46", "shadow": "rgba(34,40,42,0.14)"};
+const D = {"bg": "#0F1713", "text": "#EDEAE3", "muted": "#B4C8BF", "border": "#26352D", "surface": "#17211C", "tint": "#1A2A22", "tag-border": "#3A5448", "control-border": "#5E8672", "accent": "#9CC9B0", "on-accent": "#0E2A1F", "band": "#1D3D2F", "band-text": "#EDEAE3", "band-strong": "#FAF7F2", "band-muted": "#B4C8BF", "band-label": "#9CC9B0", "band-rule": "#3A6A52", "shadow": "rgba(0,0,0,0.5)"};
+const t = dark ? D : L;
+if (!dark) t.accent = this.props.accent ?? '#05472A';
+return Object.keys(t).map((k) => '--' + k + ':' + t[k]).join(';');
+}
+constructor(props) {
+super(props);
+this.state = { menuOpen: false, filter: 'all' };
+}
+renderVals() {
+const open = this.state.menuOpen;
+const f = this.state.filter;
+const pill = (key) => {
+const on = f === key;
+return 'font-family:Inter,system-ui,sans-serif;font-size:15px;font-weight:500;min-height:44px;padding:8px 18px;border-radius:999px;cursor:pointer;flex:0 0 auto;white-space:nowrap;border:1px solid ' + (on ? 'var(--accent)' : 'var(--control-border)') + ';background:' + (on ? 'var(--accent)' : 'transparent') + ';color:' + (on ? 'var(--on-accent)' : 'var(--text)');
+};
+const is = (cat) => f === 'all' || f === cat;
+return {
+pickAll: () => this.setState({ filter: "all" }),
+pickProject: () => this.setState({ filter: "Project" }),
+pickLearning: () => this.setState({ filter: "Learning" }),
+pickWork: () => this.setState({ filter: "Work" }),
+pickLife: () => this.setState({ filter: "Life" }),
+pickBack: () => this.setState({ filter: "Looking back" }),
+pillAll: pill("all"),
+pillProject: pill("Project"),
+pillLearning: pill("Learning"),
+pillWork: pill("Work"),
+pillLife: pill("Life"),
+pillBack: pill("Looking back"),
+show: { p1: is('Project'), p2: is('Learning'), p3: is('Life'), p4: is('Looking back'), p5: is('Work') },
+themeVars: this.themeVars(),
+menuOpen: open,
+menuLabel: open ? 'Close' : 'Menu',
+ariaExpanded: open ? 'true' : 'false',
+toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen })
+};
+}
+}
+</script>
+</body>
+</html>

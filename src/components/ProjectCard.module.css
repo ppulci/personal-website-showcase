@@ -1,0 +1,59 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+@media (min-width: 720px) {
+  .card {
+    gap: 12px;
+    padding: 28px;
+  }
+  .compact {
+    padding: 24px;
+  }
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.title {
+  font-size: var(--h3-card);
+}
+
+@media (min-width: 720px) {
+  .title {
+    font-size: 26px;
+  }
+  .compact .title {
+    font-size: 24px;
+  }
+}
+
+.aside {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--accent);
+}
+
+@media (min-width: 720px) {
+  .aside {
+    font-size: 18px;
+  }
+  .compact .aside {
+    font-size: 17px;
+  }
+}
+
+.body {
+  font-size: 16px;
+}
+
+.body strong {
+  font-weight: 600;
+}

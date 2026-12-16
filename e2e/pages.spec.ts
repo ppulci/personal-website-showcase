@@ -1,0 +1,70 @@
+import { expect, test } from "@playwright/test";
+
+test("home has the sections in the designed order", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("whole story");
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText([
+    "A bit about me",
+    "Now",
+    "Things I've built",
+    "Where I've worked",
+  ]);
+  await expect(page.getByRole("link", { name: "See what I've built" })).toHaveAttribute("href", "/projects");
+});
+
+test("project filters show one category at a time", async ({ page }) => {
+  await page.goto("/projects");
+  const cards = page.locator("article");
+  const total = await cards.count();
+  expect(total).toBeGreaterThan(1);
+
+  const mods = page.getByRole("button", { name: "Mods" });
+  await mods.click();
+  await expect(mods).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "All" })).toHaveAttribute("aria-pressed", "false");
+  for (const card of await cards.all()) {
+    await expect(card).toContainText(/^Mod/i);
+  }
+
+  await page.getByRole("button", { name: "All" }).click();
+  await expect(cards).toHaveCount(total);
+});
+
+test("log filters by tag", async ({ page }) => {
+  await page.goto("/roadmap");
+  await page.getByRole("button", { name: "Looking back" }).click();
+  const entries = page.getByRole("list").filter({ has: page.locator("article") }).locator("article");
+  await expect(entries).toHaveCount(1);
+  await expect(entries.first()).toContainText("Written");
+});
+
+test.describe("contact form", () => {
+  test("shows errors for empty fields without losing focus order", async ({ page }) => {
+    await page.goto("/contact");
+    await page.getByRole("button", { name: "Send message" }).click();
+    await expect(page.getByText("Please tell me your name.")).toBeVisible();
+    await expect(page.getByLabel("Your name")).toHaveAttribute("aria-invalid", "true");
+    await expect(page.getByLabel("Your email")).toHaveAttribute("aria-invalid", "true");
+  });
+
+  test("keeps what was typed when something is wrong", async ({ page }) => {
+    await page.goto("/contact");
+    await page.getByLabel("Your name").fill("Ada");
+    await page.getByLabel("Your email").fill("not-an-email");
+    await page.getByLabel("What's on your mind?").fill("Hello there");
+    await page.getByRole("button", { name: "Send message" }).click();
+    await expect(page.getByText("That email address doesn't look right.")).toBeVisible();
+    await expect(page.getByLabel("Your name")).toHaveValue("Ada");
+    await expect(page.getByLabel("What's on your mind?")).toHaveValue("Hello there");
+  });
+
+  test("tells the visitor to email directly when delivery is unavailable", async ({ page }) => {
+    // Delivery is not connected yet (open decision), so a valid message reports an error.
+    await page.goto("/contact");
+    await page.getByLabel("Your name").fill("Ada");
+    await page.getByLabel("Your email").fill("ada@example.com");
+    await page.getByLabel("What's on your mind?").fill("Hello there");
+    await page.getByRole("button", { name: "Send message" }).click();
+    await expect(page.getByRole("alert").filter({ hasText: "email me directly" })).toBeVisible();
+  });
+});

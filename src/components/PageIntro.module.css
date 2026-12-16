@@ -1,0 +1,25 @@
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 680px;
+}
+
+@media (min-width: 720px) {
+  .intro {
+    gap: 16px;
+  }
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--label-mono);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.title {
+  font-size: var(--h1-page);
+  line-height: 1.1;
+}

@@ -1,0 +1,63 @@
+/* Design tokens for the personal site.
+   Light is the default; dark applies via the system setting or a manual toggle
+   (set data-theme="dark" or data-theme="light" on <html> to override). */
+
+:root {
+  --bg: #FAF7F2;
+  --text: #22282A;
+  --muted: #3F4A45;
+  --surface: #FFFDF9;
+  --tint: #EAF0EB;
+  --border: #E4DED2;
+  --control-border: #82A395;
+  --tag-border: #B4C8BF;
+  --accent: #05472A;          /* evergreen: links, buttons, highlights */
+  --on-accent: #FAF7F2;       /* text on accent backgrounds */
+  --band: #0E2A1F;            /* the Now band: the one dark block per page */
+  --band-text: #EDEAE3;
+  --band-strong: #FAF7F2;
+  --band-muted: #B4C8BF;
+  --band-label: #9CC9B0;
+  --band-rule: #2F5D46;
+  --shadow: rgba(34, 40, 42, 0.14);
+
+  --font-heading: "Fraunces", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --content-max: 1120px;
+  --content-pad: 40px;
+  --radius-card: 12px;
+  --radius-tray: 16px;
+  --radius-button: 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { /* same values as [data-theme="dark"] below */
+    --bg: #0F1713; --text: #EDEAE3; --muted: #B4C8BF; --surface: #17211C; --tint: #1A2A22;
+    --border: #26352D; --control-border: #5E8672; --tag-border: #3A5448;
+    --accent: #9CC9B0; --on-accent: #0E2A1F;
+    --band: #1D3D2F; --band-text: #EDEAE3; --band-strong: #FAF7F2; --band-muted: #B4C8BF;
+    --band-label: #9CC9B0; --band-rule: #3A6A52; --shadow: rgba(0, 0, 0, 0.5);
+  }
+}
+[data-theme="dark"] {
+  --bg: #0F1713; --text: #EDEAE3; --muted: #B4C8BF; --surface: #17211C; --tint: #1A2A22;
+  --border: #26352D; --control-border: #5E8672; --tag-border: #3A5448;
+  --accent: #9CC9B0; --on-accent: #0E2A1F;
+  --band: #1D3D2F; --band-text: #EDEAE3; --band-strong: #FAF7F2; --band-muted: #B4C8BF;
+  --band-label: #9CC9B0; --band-rule: #3A6A52; --shadow: rgba(0, 0, 0, 0.5);
+}
+
+/* Type scale (mobile / desktop). Switch at ~720px. */
+:root {
+  --h1-home: 34px;      /* desktop 56px, line-height 1.08 */
+  --h1-page: 34px;      /* desktop 48px, line-height 1.1 */
+  --h2: 28px;           /* desktop 32px */
+  --h3-card: 22px;      /* desktop 24-26px */
+  --body: 17px;         /* line-height 1.6 */
+  --label-mono: 12px;   /* desktop 13px, uppercase, letter-spacing 0.08em */
+}
+@media (min-width: 720px) {
+  :root { --h1-home: 56px; --h1-page: 48px; --h2: 32px; --h3-card: 24px; --label-mono: 13px; }
+}

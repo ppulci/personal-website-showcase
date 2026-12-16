@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contact</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{text-underline-offset:3px}
+input,textarea{font-family:Inter,system-ui,sans-serif;font-size:17px;color:inherit}
+</style>
+</helmet>
+<div style="{{themeVars}};background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.6;display:flex;flex-direction:column">
+
+<header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;padding:16px 40px;border-bottom:1px solid var(--border)">
+<a href="Main.dc.html" style="font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:600;color:var(--text);text-decoration:none;padding:8px 0">[Your Name]</a>
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:0 28px;font-size:16px">
+<a href="Main.dc.html" style="color:var(--text);text-decoration:none;padding:12px 0">Home</a>
+<a href="Projects.dc.html" style="color:var(--text);text-decoration:none;padding:12px 0">Projects</a>
+<a href="Updates.dc.html" style="color:var(--text);text-decoration:none;padding:12px 0">Roadmap</a>
+<a href="Contact.dc.html" style="color:var(--accent);font-weight:600;text-decoration:underline;padding:12px 0">Contact</a>
+</nav>
+</header>
+
+<main style="padding:64px 40px 80px;max-width:1120px;margin:0 auto;width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:40px">
+
+<div style="display:flex;flex-direction:column;gap:16px;max-width:680px">
+<p style="margin:0;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent)">Contact</p>
+<h1 style="margin:0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:48px;line-height:1.1;letter-spacing:-0.01em">Let's <em style="font-style:italic;color:var(--accent)">talk</em></h1>
+<p style="margin:0;font-size:19px">[A friendly line: what you're open to, and how quickly you usually reply.]</p>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:48px">
+
+<form style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="name" style="font-weight:500;font-size:16px">Your name</label>
+<input id="name" type="text" style="box-sizing:border-box;width:100%;min-height:48px;padding:10px 14px;background:var(--surface);border:1px solid var(--control-border);border-radius:8px">
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="email" style="font-weight:500;font-size:16px">Your email</label>
+<input id="email" type="email" style="box-sizing:border-box;width:100%;min-height:48px;padding:10px 14px;background:var(--surface);border:1px solid var(--control-border);border-radius:8px">
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="msg" style="font-weight:500;font-size:16px">What's on your mind?</label>
+<textarea id="msg" rows="6" style="box-sizing:border-box;width:100%;padding:10px 14px;background:var(--surface);border:1px solid var(--control-border);border-radius:8px;resize:vertical"></textarea>
+</div>
+<button type="button" style="align-self:flex-start;min-height:48px;padding:12px 28px;border:none;border-radius:8px;background:var(--accent);color:var(--on-accent);font-family:Inter,system-ui,sans-serif;font-size:17px;font-weight:600;cursor:pointer">Send message</button>
+</form>
+
+<aside style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:28px">
+
+<div style="background:var(--tint);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:600">Prefer email?</h2>
+<a href="Contact.dc.html" style="color:var(--accent);font-weight:600;font-size:19px;padding:6px 0">[you@email.com]</a>
+<p style="margin:0;font-size:16px;color:var(--muted)">[Email is the best way to reach me. I read everything.]</p>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:600">Résumé</h2>
+<a href="Contact.dc.html" style="align-self:flex-start;min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;padding:12px 24px;border:2px solid var(--accent);border-radius:8px;color:var(--accent);font-weight:600;text-decoration:none">Download résumé (PDF)</a>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:6px">
+<h2 style="margin:0 0 6px;font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:600">Elsewhere</h2>
+<a href="Contact.dc.html" style="color:var(--accent);padding:6px 0">GitHub: [username]</a>
+<a href="Contact.dc.html" style="color:var(--accent);padding:6px 0">LinkedIn: [username]</a>
+<a href="Contact.dc.html" style="color:var(--accent);padding:6px 0">[Other social]</a>
+</div>
+
+</aside>
+</div>
+</main>
+
+<footer style="border-top:1px solid var(--border);padding:40px">
+<div style="max-width:1040px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;font-size:16px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="font-family:Fraunces,Georgia,serif;font-size:20px;font-weight:600">[Your Name]</span>
+<span style="color:var(--muted)">Built by hand. [Year].</span>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#05472A","options":["#05472A","#2F5D46","#1F4D3A"]},"dark":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":1120}}'>
+class Component extends DCLogic {
+themeVars() {
+const dark = !!this.props.dark;
+const L = {"bg": "#FAF7F2", "text": "#22282A", "muted": "#3F4A45", "border": "#E4DED2", "surface": "#FFFDF9", "tint": "#EAF0EB", "tag-border": "#B4C8BF", "control-border": "#82A395", "on-accent": "#FAF7F2", "band": "#0E2A1F", "band-text": "#EDEAE3", "band-strong": "#FAF7F2", "band-muted": "#B4C8BF", "band-label": "#9CC9B0", "band-rule": "#2F5D46", "shadow": "rgba(34,40,42,0.14)"};
+const D = {"bg": "#0F1713", "text": "#EDEAE3", "muted": "#B4C8BF", "border": "#26352D", "surface": "#17211C", "tint": "#1A2A22", "tag-border": "#3A5448", "control-border": "#5E8672", "accent": "#9CC9B0", "on-accent": "#0E2A1F", "band": "#1D3D2F", "band-text": "#EDEAE3", "band-strong": "#FAF7F2", "band-muted": "#B4C8BF", "band-label": "#9CC9B0", "band-rule": "#3A6A52", "shadow": "rgba(0,0,0,0.5)"};
+const t = dark ? D : L;
+if (!dark) t.accent = this.props.accent ?? '#05472A';
+return Object.keys(t).map((k) => '--' + k + ':' + t[k]).join(';');
+}
+
+renderVals() {
+return { themeVars: this.themeVars() };
+}
+}
+</script>
+</body>
+</html>

@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Personal website
 
-## Getting Started
+My portfolio: what I've built, what I'm working on, and how to reach me.
 
-First, run the development server:
+Built with Next.js 16 (App Router), React 19 and TypeScript, styled with plain CSS, and hosted on Vercel.
+Every page is prerendered as static HTML.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Principles
+
+- **Few dependencies, all vetted.** The site's runtime dependencies are `next`, `react` and `react-dom`.
+  No UI kit, CSS framework, icon set, date library or third-party script. Every package goes through the
+  vetting checklist in [`CLAUDE.md`](CLAUDE.md) before it is added.
+- **Supply-chain hardening** in [`pnpm-workspace.yaml`](pnpm-workspace.yaml): new releases are held back for
+  7 days, installs fail on a publisher trust downgrade, install scripts are blocked unless listed, and
+  transitive dependencies can't come from git or tarball URLs.
+- **Accessible by default.** Semantic HTML, a skip link, visible focus, 44px touch targets, and
+  automated axe checks against WCAG 2.2 AA in both light and dark themes.
+- **Light and dark are equals.** The theme follows the system setting, with a toggle that remembers the choice
+  and an inline script that applies it before first paint (no flash).
+
+## Working on it
+
+Requires Node 26 (see `.nvmrc`) and pnpm.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev                    # http://localhost:3000
+pnpm lint && pnpm typecheck
+pnpm build && pnpm test     # Playwright: desktop + 390px mobile, incl. accessibility
+pnpm check:placeholders     # lists [bracketed] placeholder copy left in the built pages
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things are
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Path | What |
+| --- | --- |
+| `src/content/` | All site content as typed TypeScript. Adding a project or log post means adding an entry. |
+| `src/app/` | Pages: Home, Projects, Roadmap, Contact. |
+| `src/components/` | Header, navigation, theme toggle, cards, filters. |
+| `src/styles/tokens.css` | Design tokens (colors for both themes, type scale, spacing). |
+| `e2e/` | Playwright end-to-end and accessibility tests. |
+| `docs/` | Design handoff: spec, tokens, mockups, screenshots, security checklist. |
