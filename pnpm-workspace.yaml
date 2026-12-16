@@ -1,0 +1,22 @@
+# Supply-chain hardening. See https://pnpm.io/supply-chain-security
+# Refuse package versions published less than 7 days ago (most poisoned releases are caught within days).
+minimumReleaseAge: 10080
+minimumReleaseAgeStrict: true
+# Deliberate, version-pinned exceptions. Remove each once it is older than 7 days.
+# 2026-12-16: Next 16.5.2 is a security release (GHSA-4f2j-f7g9-g3gf and others), verified on github.com/vercel/next.js.
+minimumReleaseAgeExclude:
+  - 'next@16.5.2'
+  - 'eslint-config-next@16.5.2'
+  - '@next/*@16.5.2'
+# Fail if a package's publishing trust drops (e.g. trusted publisher -> no provenance).
+trustPolicy: no-downgrade
+# Only direct dependencies may come from git/tarball URLs.
+blockExoticSubdeps: true
+# Re-verify lockfile entries against the rules above.
+trustLockfile: false
+# Every install/build script must be reviewed and listed here explicitly.
+strictDepBuilds: true
+dangerouslyAllowAllBuilds: false
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
