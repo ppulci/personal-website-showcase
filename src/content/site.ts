@@ -5,19 +5,19 @@ import type { Link } from "./types";
  * replaced before launch (`pnpm check:placeholders` lists what is left).
  */
 export const site = {
-  name: "[Your Name]",
+  name: "Peter Pulcini",
   role: "Software developer",
-  city: "[City]",
+  city: "Toronto",
   email: "[you@email.com]",
   /** The owner supplies this file at public/resume.pdf. */
   resume: "/resume.pdf",
-  builtYear: "[Year]",
+  builtYear: "2026",
   description:
-    "[One sentence for search results and link previews: who you are and what you build.]",
+    "Peter Pulcini is a software developer in Toronto who builds Minecraft mods, games and websites.",
 } as const;
 
 export const socials: (Link & { handle: string })[] = [
-  { label: "GitHub", handle: "[username]", href: "#" },
+  { label: "GitHub", handle: "ppulci", href: "https://github.com/ppulci" },
   { label: "LinkedIn", handle: "[username]", href: "#" },
 ];
 
