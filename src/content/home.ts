@@ -2,8 +2,8 @@ import type { Now, Role } from "./types";
 
 export const hero = {
   /** The headline is split so the accent phrase can be italic. */
-  headlineStart: "I build [the things you use], and I'll tell you the ",
-  headlineAccent: "whole story",
+  headlineStart: "You can get hands-on with everything I build, ",
+  headlineAccent: "even the broken bits",
   headlineEnd: ".",
   intro:
     "[One or two sentences: what you build, what you're best at, and how you work. Plain, direct, a little excited.]",
