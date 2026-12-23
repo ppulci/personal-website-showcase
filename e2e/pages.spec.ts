@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { funFacts } from "../src/content/funFacts";
 
 test("home has the sections in the designed order", async ({ page }) => {
   await page.goto("/");
@@ -67,6 +68,20 @@ test.describe("contact form", () => {
     await page.getByRole("button", { name: "Send message" }).click();
     await expect(page.getByRole("alert").filter({ hasText: "try again" })).toBeVisible();
   });
+});
+
+test("the footer fun fact is picked again on each page load", async ({ page }) => {
+  const fact = page.getByRole("contentinfo").getByText("Fun fact:");
+  await page.addInitScript(() => {
+    // Alternate between the first and last fact on successive loads.
+    const load = Number(sessionStorage.getItem("load") ?? 0);
+    sessionStorage.setItem("load", String(load + 1));
+    Math.random = () => (load % 2 ? 0.999 : 0);
+  });
+  await page.goto("/");
+  await expect(fact).toHaveText(`Fun fact: ${funFacts[0]}`);
+  await page.reload();
+  await expect(fact).toHaveText(`Fun fact: ${funFacts.at(-1)}`);
 });
 
 test("no page exposes an email address", async ({ request }) => {

@@ -12,7 +12,6 @@ export const site = {
   city: "Toronto",
   /** The owner supplies this file at public/resume.pdf. */
   resume: "/resume.pdf",
-  builtYear: "[Year]",
   description:
     "[One sentence for search results and link previews: who you are and what you build.]",
 } as const;

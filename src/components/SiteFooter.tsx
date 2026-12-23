@@ -1,15 +1,13 @@
 import Link from "next/link";
-import { site, socials } from "@/content/site";
+import { socials } from "@/content/site";
+import { FunFact } from "./FunFact";
 import styles from "./SiteFooter.module.css";
 
 export function SiteFooter() {
   return (
     <footer className={styles.footer}>
       <div className={`container ${styles.inner}`}>
-        <div className={styles.signature}>
-          <span className={styles.name}>{site.name}</span>
-          <span className={styles.note}>Built by hand. {site.builtYear}.</span>
-        </div>
+        <FunFact className={styles.fact} />
         <ul className={styles.links}>
           {socials.map((social) => (
             <li key={social.label}>
