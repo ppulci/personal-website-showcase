@@ -18,11 +18,21 @@ export default function HomePage() {
           <p className={styles.heroLabel}>
             {site.role} · {site.city}
           </p>
-          <h1 className={styles.heroTitle}>
-            {hero.headlineStart}
-            <em>{hero.headlineAccent}</em>
-            {hero.headlineEnd}
-          </h1>
+          <div className={styles.heroHeading}>
+            <h1 className={styles.heroTitle}>
+              {/* Keep hyphenated words on one line on narrow phones. */}
+              {hero.headline.split(/(\S+-\S+)/).map((part, index) =>
+                index % 2 ? (
+                  <span key={index} className={styles.noBreak}>
+                    {part}
+                  </span>
+                ) : (
+                  part
+                ),
+              )}
+            </h1>
+            <p className={styles.heroAside}>{hero.aside}</p>
+          </div>
           <p className="lead">{hero.intro}</p>
           <div className={styles.heroActions}>
             <Link href="/projects" className="button button-primary">

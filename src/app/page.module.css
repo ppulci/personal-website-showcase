@@ -55,6 +55,30 @@
   }
 }
 
+.noBreak {
+  white-space: nowrap;
+}
+
+.heroHeading {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.heroAside {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-style: italic;
+  line-height: 1.3;
+  color: var(--accent);
+}
+
+@media (min-width: 720px) {
+  .heroAside {
+    font-size: 28px;
+  }
+}
+
 .heroActions {
   display: flex;
   flex-direction: column;

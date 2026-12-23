@@ -3,7 +3,7 @@ import { funFacts } from "../src/content/funFacts";
 
 test("home has the sections in the designed order", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("even the broken bits");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("You can get hands-on with everything I build.");
   await expect(page.getByRole("heading", { level: 2 })).toHaveText([
     "A bit about me",
     "Now",

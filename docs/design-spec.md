@@ -20,7 +20,7 @@ The real fonts are Fraunces, Inter, and JetBrains Mono.
 
 ## Home (`/`)
 Order: header, hero, About, Now band, featured projects, experience list, footer.
-1. **Hero:** small mono label ("Software developer · [City]"), headline with one italic accent-colored phrase,
+1. **Hero:** small mono label ("Software developer · [City]"), headline, then a smaller italic accent-colored aside on its own line,
    one short paragraph, primary button ("See what I've built") and a text link to the résumé PDF.
    On desktop the photo (340x420, rounded) sits to the right; on mobile it goes below the buttons at about 200px tall.
 2. **About:** heading on the left, two short paragraphs on the right (stacked on mobile). Keep it brief.
