@@ -29,7 +29,7 @@ Order: header, hero, About, Now band, featured projects, experience list, footer
    Three columns on desktop, stacked on mobile, edge to edge.
 4. **Things I've built:** two project cards side by side (one column on mobile), plus an "All projects" link.
 5. **Where I've worked:** compact rows: dates (mono), role and company (serif), "The work" link to `/projects`.
-6. **Footer:** name, "Built by hand. [Year].", email, GitHub, LinkedIn.
+6. **Footer:** name, "Built by hand. [Year].", email, GitHub, LinkedIn, Privacy Policy.
 
 ## Projects (`/projects`)
 - Intro: mono label, page headline with one italic word, one line of intro.

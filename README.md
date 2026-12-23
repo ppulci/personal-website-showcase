@@ -30,6 +30,11 @@ pnpm build && pnpm test     # Playwright: desktop + 390px mobile, incl. accessib
 pnpm check:placeholders     # lists [bracketed] placeholder copy left in the built pages
 ```
 
+## Before launch
+
+The privacy policy and contact form still need owner decisions. Everything left to do is in
+[`docs/launch-checklist.md`](docs/launch-checklist.md).
+
 ## Where things are
 
 | Path | What |
