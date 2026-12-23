@@ -1,14 +1,15 @@
 import type { Link } from "./types";
 
 /**
- * Site-wide details. Everything in [square brackets] is a placeholder and must be
+ * Site-wide details. There is no email address on purpose: the owner wants visitors to use
+ * the contact form, so scrapers have nothing to collect. Don't add one to any page.
+ * Everything in [square brackets] is a placeholder and must be
  * replaced before launch (`pnpm check:placeholders` lists what is left).
  */
 export const site = {
-  name: "[Your Name]",
-  role: "Software developer",
-  city: "[City]",
-  email: "[you@email.com]",
+  name: "Peter Pulcini",
+  role: "Software Developer",
+  city: "Toronto",
   /** The owner supplies this file at public/resume.pdf. */
   resume: "/resume.pdf",
   builtYear: "[Year]",
@@ -17,7 +18,7 @@ export const site = {
 } as const;
 
 export const socials: (Link & { handle: string })[] = [
-  { label: "GitHub", handle: "[username]", href: "#" },
+  { label: "GitHub", handle: "ppulci", href: "https://github.com/ppulci" },
   { label: "LinkedIn", handle: "[username]", href: "#" },
 ];
 

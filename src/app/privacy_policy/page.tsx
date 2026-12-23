@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageIntro } from "@/components/PageIntro";
 import { site } from "@/content/site";
 import subpage from "../subpage.module.css";
@@ -28,8 +29,8 @@ export default function PrivacyPolicyPage() {
         <section>
           <h2>Who runs this site</h2>
           <p>
-            I&apos;m {site.name}, and this is my personal website. For anything about your information, email{" "}
-            <a href={`mailto:${site.email}`}>{site.email}</a>.
+            I&apos;m {site.name}, and this is my personal website. For anything about your information, use the{" "}
+            <Link href="/contact">contact form</Link>.
           </p>
         </section>
 
@@ -69,7 +70,7 @@ export default function PrivacyPolicyPage() {
         <section>
           <h2>Your choices</h2>
           <p>
-            Email me to see, correct, or delete the information you sent, or to object to how I use it. Depending on
+            Use the contact form to ask to see, correct, or delete the information you sent, or to object to how I use it. Depending on
             where you live, you may have other legal rights, including the right to complain to your local data
             protection authority.
           </p>

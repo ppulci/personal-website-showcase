@@ -11,9 +11,6 @@ export function SiteFooter() {
           <span className={styles.note}>Built by hand. {site.builtYear}.</span>
         </div>
         <ul className={styles.links}>
-          <li>
-            <a href={`mailto:${site.email}`}>{site.email}</a>
-          </li>
           {socials.map((social) => (
             <li key={social.label}>
               <a href={social.href} rel="me">

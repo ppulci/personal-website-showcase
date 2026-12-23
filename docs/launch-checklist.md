@@ -11,11 +11,13 @@ What must be done before the site goes public. Security items are in `security-c
       conspicuously posted, for example through a homepage link containing the word "privacy".
 
 ## Contact form
-- [ ] Choose the email provider and connect it in `src/lib/mail.ts`. Until then every message fails and visitors are told to email directly.
+- [ ] Choose the email provider and connect it in `src/lib/mail.ts`. Until then every message fails. **Blocks launch:**
+      the site shows no email address (owner's choice, to avoid scrapers), so the form is the only way to reach the owner.
 - [ ] Replace the e2e test that expects delivery to fail, and send a real test message.
 
 ## Content
-- [ ] Set the owner's name and email in `src/content/site.ts` (the privacy policy uses both).
+- [ ] Add the LinkedIn profile and build year in `src/content/site.ts`.
+- [ ] Check that the résumé PDF doesn't contain an email address or phone number the owner wants kept private.
 - [ ] Run `pnpm build && pnpm check:placeholders` and clear everything it lists.
 
 ## Hosting

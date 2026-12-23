@@ -14,18 +14,14 @@
   .layout {
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
     grid-template-areas:
-      "form email"
       "form resume"
       "form elsewhere"
       "form .";
-    grid-template-rows: auto auto auto 1fr;
+    grid-template-rows: auto auto 1fr;
     column-gap: 48px;
   }
   .formColumn {
     grid-area: form;
-  }
-  .emailCard {
-    grid-area: email;
   }
   .resume {
     grid-area: resume;
@@ -45,38 +41,7 @@
   }
 }
 
-.muted {
-  font-size: 16px;
-  color: var(--muted);
-}
-
 /* ---------- Side column ---------- */
-
-.emailCard {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 20px;
-  background: var(--tint);
-  border-radius: var(--radius-tray);
-}
-
-@media (min-width: 720px) {
-  .emailCard {
-    gap: 12px;
-    padding: 28px;
-  }
-}
-
-.emailLink {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  min-height: 44px;
-  font-size: 18px;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
 
 .resume {
   display: flex;

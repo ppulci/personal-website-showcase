@@ -20,18 +20,8 @@ export default function ContactPage() {
         intro="[A friendly line: what you're open to, and how quickly you usually reply.]"
       />
 
-      {/* Source order is the mobile order: email card, form, résumé, socials. Desktop moves the form left. */}
+      {/* Source order is the mobile order: form, résumé, socials. Desktop moves the form left. */}
       <div className={styles.layout}>
-        <section aria-labelledby="email-card" className={styles.emailCard}>
-          <h2 id="email-card" className={styles.sideTitle}>
-            Prefer email?
-          </h2>
-          <a href={`mailto:${site.email}`} className={styles.emailLink}>
-            {site.email}
-          </a>
-          <p className={styles.muted}>[Email is the best way to reach me. I read everything.]</p>
-        </section>
-
         <section aria-label="Send a message" className={styles.formColumn}>
           <ContactForm />
         </section>

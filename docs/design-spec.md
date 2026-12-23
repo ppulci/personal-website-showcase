@@ -29,7 +29,7 @@ Order: header, hero, About, Now band, featured projects, experience list, footer
    Three columns on desktop, stacked on mobile, edge to edge.
 4. **Things I've built:** two project cards side by side (one column on mobile), plus an "All projects" link.
 5. **Where I've worked:** compact rows: dates (mono), role and company (serif), "The work" link to `/projects`.
-6. **Footer:** name, "Built by hand. [Year].", email, GitHub, LinkedIn, Privacy Policy.
+6. **Footer:** name, "Built by hand. [Year].", GitHub, LinkedIn, Privacy Policy.
 
 ## Projects (`/projects`)
 - Intro: mono label, page headline with one italic word, one line of intro.
@@ -52,8 +52,9 @@ Top to bottom:
 
 ## Contact (`/contact`)
 - Intro, then two columns on desktop: the form (name, email, message, "Send message") and a side column with
-  a "Prefer email?" card (the email address), the résumé download button, and social links.
-- Mobile order: intro, email card, form, résumé button, socials.
+  the résumé download button, and social links.
+- No email address anywhere on the site (owner's choice, to avoid scrapers). The mockups still show one.
+- Mobile order: intro, form, résumé button, socials.
 - Every field has a visible label. The form needs real delivery and spam protection (open decision).
 
 ## Components

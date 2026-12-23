@@ -58,15 +58,22 @@ test.describe("contact form", () => {
     await expect(page.getByLabel("What's on your mind?")).toHaveValue("Hello there");
   });
 
-  test("tells the visitor to email directly when delivery is unavailable", async ({ page }) => {
+  test("tells the visitor to try again when delivery is unavailable", async ({ page }) => {
     // Delivery is not connected yet (open decision), so a valid message reports an error.
     await page.goto("/contact");
     await page.getByLabel("Your name").fill("Ada");
     await page.getByLabel("Your email").fill("ada@example.com");
     await page.getByLabel("What's on your mind?").fill("Hello there");
     await page.getByRole("button", { name: "Send message" }).click();
-    await expect(page.getByRole("alert").filter({ hasText: "email me directly" })).toBeVisible();
+    await expect(page.getByRole("alert").filter({ hasText: "try again" })).toBeVisible();
   });
+});
+
+test("no page exposes an email address", async ({ request }) => {
+  for (const path of ["/", "/projects", "/roadmap", "/contact", "/privacy_policy"]) {
+    const html = await (await request.get(path)).text();
+    expect(html, path).not.toMatch(/mailto:|[\w.+-]+@[\w-]+\.[a-z]{2,}/i);
+  }
 });
 
 test("the privacy policy is linked in the footer and its claims about storage hold", async ({ page, context }) => {
