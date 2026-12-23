@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site, socials } from "@/content/site";
 import styles from "./SiteFooter.module.css";
 
@@ -20,6 +21,9 @@ export function SiteFooter() {
               </a>
             </li>
           ))}
+          <li>
+            <Link href="/privacy_policy">Privacy Policy</Link>
+          </li>
         </ul>
       </div>
     </footer>

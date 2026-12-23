@@ -69,8 +69,10 @@ test.describe("contact form", () => {
   });
 });
 
-test("the privacy policy's claims about cookies and storage hold", async ({ page, context }) => {
-  await page.goto("/privacy_policy");
+test("the privacy policy is linked in the footer and its claims about storage hold", async ({ page, context }) => {
+  await page.goto("/");
+  await page.getByRole("contentinfo").getByRole("link", { name: "Privacy Policy" }).click();
+  await expect(page).toHaveURL("/privacy_policy");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("What I collect");
   await page.goto("/contact");
   await page.getByRole("button", { name: "Send message" }).click();

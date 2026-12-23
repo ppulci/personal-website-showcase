@@ -4,7 +4,7 @@ import { site } from "@/content/site";
 import subpage from "../subpage.module.css";
 import styles from "./privacy.module.css";
 
-// Not linked from the rest of the site, by the owner's choice.
+// Linked from the footer on every page.
 // Keep this in step with what the site does: the contact form (contact/actions.ts, lib/mail.ts),
 // browser storage (lib/theme.ts), hosting, and any analytics added later.
 

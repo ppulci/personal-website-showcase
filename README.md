@@ -35,7 +35,7 @@ pnpm check:placeholders     # lists [bracketed] placeholder copy left in the bui
 | Path | What |
 | --- | --- |
 | `src/content/` | All site content as typed TypeScript. Adding a project or log post means adding an entry. |
-| `src/app/` | Pages: Home, Projects, Roadmap, Contact, and an unlinked privacy policy at `/privacy_policy`. |
+| `src/app/` | Pages: Home, Projects, Roadmap, Contact, and a privacy policy (linked in the footer). |
 | `src/components/` | Header, navigation, theme toggle, cards, filters. |
 | `src/styles/tokens.css` | Design tokens (colors for both themes, type scale, spacing). |
 | `e2e/` | Playwright end-to-end and accessibility tests. |
