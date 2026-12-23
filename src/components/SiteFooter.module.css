@@ -21,6 +21,8 @@
 .fact {
   max-width: 60ch;
   color: var(--muted);
+  /* Low-key on purpose: always lowercase, however the fact is typed. */
+  text-transform: lowercase;
 }
 
 .links {

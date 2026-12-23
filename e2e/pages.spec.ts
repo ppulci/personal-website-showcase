@@ -71,7 +71,7 @@ test.describe("contact form", () => {
 });
 
 test("the footer fun fact is picked again on each page load", async ({ page }) => {
-  const fact = page.getByRole("contentinfo").getByText("Fun fact:");
+  const fact = page.getByRole("contentinfo").getByText("fun fact:");
   await page.addInitScript(() => {
     // Alternate between the first and last fact on successive loads.
     const load = Number(sessionStorage.getItem("load") ?? 0);
@@ -79,9 +79,9 @@ test("the footer fun fact is picked again on each page load", async ({ page }) =
     Math.random = () => (load % 2 ? 0.999 : 0);
   });
   await page.goto("/");
-  await expect(fact).toHaveText(`Fun fact: ${funFacts[0]}`);
+  await expect(fact).toHaveText(`fun fact: ${funFacts[0]}`);
   await page.reload();
-  await expect(fact).toHaveText(`Fun fact: ${funFacts.at(-1)}`);
+  await expect(fact).toHaveText(`fun fact: ${funFacts.at(-1)}`);
 });
 
 test("no page exposes an email address", async ({ request }) => {

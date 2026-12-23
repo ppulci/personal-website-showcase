@@ -17,5 +17,5 @@ const firstFact = () => funFacts[0];
 
 export function FunFact({ className }: { className?: string }) {
   const fact = useSyncExternalStore(subscribe, pickFact, firstFact);
-  return <p className={className}>Fun fact: {fact}</p>;
+  return <p className={className}>fun fact: {fact}</p>;
 }
