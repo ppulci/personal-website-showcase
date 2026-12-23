@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const pages = ["/", "/projects", "/roadmap", "/contact"];
+const pages = ["/", "/projects", "/roadmap", "/contact", "/privacy_policy"];
 
 test("security headers are set", async ({ request }) => {
   const response = await request.get("/");

@@ -68,3 +68,15 @@ test.describe("contact form", () => {
     await expect(page.getByRole("alert").filter({ hasText: "email me directly" })).toBeVisible();
   });
 });
+
+test("the privacy policy's claims about cookies and storage hold", async ({ page, context }) => {
+  await page.goto("/privacy_policy");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("What I collect");
+  await page.goto("/contact");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText("Please tell me your name.")).toBeVisible();
+  await page.getByRole("button", { name: "Switch between light and dark theme" }).click();
+
+  expect(await context.cookies()).toEqual([]);
+  expect(await page.evaluate(() => Object.keys(localStorage))).toEqual(["theme"]);
+});
