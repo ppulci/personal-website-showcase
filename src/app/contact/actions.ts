@@ -51,7 +51,7 @@ export async function sendContactMessage(
 
   if (!values.message) errors.message = "The message is empty.";
   else if (values.message.length > LIMITS.message)
-    errors.message = `Keep it under ${LIMITS.message} characters, or email me directly.`;
+    errors.message = `Keep it under ${LIMITS.message} characters.`;
 
   if (Object.keys(errors).length > 0) {
     return { status: "invalid", errors, values };
@@ -61,7 +61,7 @@ export async function sendContactMessage(
   if (!result.ok) {
     return {
       status: "error",
-      message: "Sorry, the message didn't go through. Please email me directly instead.",
+      message: "Sorry, the message didn't go through. Please try again in a little while.",
       values,
     };
   }

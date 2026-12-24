@@ -1,18 +1,14 @@
-import { site, socials } from "@/content/site";
+import Link from "next/link";
+import { socials } from "@/content/site";
+import { FunFact } from "./FunFact";
 import styles from "./SiteFooter.module.css";
 
 export function SiteFooter() {
   return (
     <footer className={styles.footer}>
       <div className={`container ${styles.inner}`}>
-        <div className={styles.signature}>
-          <span className={styles.name}>{site.name}</span>
-          <span className={styles.note}>Built by hand. {site.builtYear}.</span>
-        </div>
+        <FunFact className={styles.fact} />
         <ul className={styles.links}>
-          <li>
-            <a href={`mailto:${site.email}`}>{site.email}</a>
-          </li>
           {socials.map((social) => (
             <li key={social.label}>
               <a href={social.href} rel="me">
@@ -20,6 +16,9 @@ export function SiteFooter() {
               </a>
             </li>
           ))}
+          <li>
+            <Link href="/privacy_policy">Privacy Policy</Link>
+          </li>
         </ul>
       </div>
     </footer>

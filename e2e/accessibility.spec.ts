@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const pages = ["/", "/projects", "/roadmap", "/contact"];
+const pages = ["/", "/projects", "/roadmap", "/contact", "/privacy_policy"];
 const schemes = ["light", "dark"] as const;
 
 // Light and dark are both designed, so both are checked (including color contrast).

@@ -20,7 +20,7 @@ The real fonts are Fraunces, Inter, and JetBrains Mono.
 
 ## Home (`/`)
 Order: header, hero, About, Now band, featured projects, experience list, footer.
-1. **Hero:** small mono label ("Software developer · [City]"), headline with one italic accent-colored phrase,
+1. **Hero:** small mono label ("Software developer · [City]"), headline, then a smaller italic accent-colored aside on its own line,
    one short paragraph, primary button ("See what I've built") and a text link to the résumé PDF.
    On desktop the photo (340x420, rounded) sits to the right; on mobile it goes below the buttons at about 200px tall.
 2. **About:** heading on the left, two short paragraphs on the right (stacked on mobile). Keep it brief.
@@ -29,7 +29,7 @@ Order: header, hero, About, Now band, featured projects, experience list, footer
    Three columns on desktop, stacked on mobile, edge to edge.
 4. **Things I've built:** two project cards side by side (one column on mobile), plus an "All projects" link.
 5. **Where I've worked:** compact rows: dates (mono), role and company (serif), "The work" link to `/projects`.
-6. **Footer:** name, "Built by hand. [Year].", email, GitHub, LinkedIn.
+6. **Footer:** "fun fact: ..." (all lowercase to stay low-key, one picked at random on each page load; replaces the name and year in the mockups), GitHub, LinkedIn, Privacy Policy.
 
 ## Projects (`/projects`)
 - Intro: mono label, page headline with one italic word, one line of intro.
@@ -52,8 +52,9 @@ Top to bottom:
 
 ## Contact (`/contact`)
 - Intro, then two columns on desktop: the form (name, email, message, "Send message") and a side column with
-  a "Prefer email?" card (the email address), the résumé download button, and social links.
-- Mobile order: intro, email card, form, résumé button, socials.
+  the résumé download button, and social links.
+- No email address anywhere on the site (owner's choice, to avoid scrapers). The mockups still show one.
+- Mobile order: intro, form, résumé button, socials.
 - Every field has a visible label. The form needs real delivery and spam protection (open decision).
 
 ## Components

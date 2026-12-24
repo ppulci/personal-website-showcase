@@ -30,12 +30,17 @@ pnpm build && pnpm test     # Playwright: desktop + 390px mobile, incl. accessib
 pnpm check:placeholders     # lists [bracketed] placeholder copy left in the built pages
 ```
 
+## Before launch
+
+The privacy policy and contact form still need owner decisions. Everything left to do is in
+[`docs/launch-checklist.md`](docs/launch-checklist.md).
+
 ## Where things are
 
 | Path | What |
 | --- | --- |
 | `src/content/` | All site content as typed TypeScript. Adding a project or log post means adding an entry. |
-| `src/app/` | Pages: Home, Projects, Roadmap, Contact. |
+| `src/app/` | Pages: Home, Projects, Roadmap, Contact, and a privacy policy (linked in the footer). |
 | `src/components/` | Header, navigation, theme toggle, cards, filters. |
 | `src/styles/tokens.css` | Design tokens (colors for both themes, type scale, spacing). |
 | `e2e/` | Playwright end-to-end and accessibility tests. |

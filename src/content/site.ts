@@ -1,17 +1,17 @@
 import type { Link } from "./types";
 
 /**
- * Site-wide details. Everything in [square brackets] is a placeholder and must be
+ * Site-wide details. There is no email address on purpose: the owner wants visitors to use
+ * the contact form, so scrapers have nothing to collect. Don't add one to any page.
+ * Everything in [square brackets] is a placeholder and must be
  * replaced before launch (`pnpm check:placeholders` lists what is left).
  */
 export const site = {
   name: "Peter Pulcini",
-  role: "Software developer",
+  role: "Software Developer",
   city: "Toronto",
-  email: "[you@email.com]",
   /** The owner supplies this file at public/resume.pdf. */
   resume: "/resume.pdf",
-  builtYear: "2026",
   description:
     "Peter Pulcini is a software developer in Toronto who builds Minecraft mods, games and websites.",
 } as const;

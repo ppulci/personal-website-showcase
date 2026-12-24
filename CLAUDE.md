@@ -38,6 +38,8 @@ Nav labels: Home, Projects, Roadmap, Contact.
 - Follow `docs/security-checklist.md` from the first commit.
 
 ## Open decisions (ask the owner, do not guess)
+- Privacy policy (`/privacy_policy`): email provider, message retention period, and effective date. See `docs/launch-checklist.md`,
+  which also says when the policy must be updated.
 - Contact form delivery (email provider and spam protection).
 - Domain name, analytics (privacy-friendly or none), and whether to add an RSS feed for the log.
 - Résumé PDF and photo (owner supplies; the file path is `/resume.pdf`).

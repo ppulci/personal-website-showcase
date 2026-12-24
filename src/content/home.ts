@@ -1,10 +1,9 @@
 import type { Now, Role } from "./types";
 
 export const hero = {
-  /** The headline is split so the accent phrase can be italic. */
-  headlineStart: "I build [the things you use], and I'll tell you the ",
-  headlineAccent: "whole story",
-  headlineEnd: ".",
+  headline: "You can get hands-on with everything I build.",
+  /** Smaller, in italics on its own line under the headline. */
+  aside: "Even the broken bits...",
   intro:
     "[One or two sentences: what you build, what you're best at, and how you work. Plain, direct, a little excited.]",
   /** Set to an image in public/ (e.g. "/photo.jpg") once supplied. */
