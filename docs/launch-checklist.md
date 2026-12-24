@@ -16,6 +16,7 @@ What must be done before the site goes public. Security items are in `security-c
 - [ ] Replace the e2e test that expects delivery to fail, and send a real test message.
 
 ## Content
+- [ ] Answer the open questions in `content-needed.md`.
 - [ ] Add the LinkedIn profile in `src/content/site.ts` and the footer's fun facts in `src/content/funFacts.ts`
       (the placeholder check only sees the first fun fact).
 - [ ] Check that the résumé PDF doesn't contain an email address or phone number the owner wants kept private.
