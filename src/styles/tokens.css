@@ -1,4 +1,4 @@
-/* Copy of docs/design/tokens.css. Font families point at the next/font variables set in app/layout.tsx. */
+/* Copy of docs/orig_claude_design/tokens.css. Font families point at the next/font variables set in app/layout.tsx. */
 /* Design tokens for the personal site.
    Light is the default; dark applies via the system setting or a manual toggle
    (set data-theme="dark" or data-theme="light" on <html> to override). */

@@ -1,6 +1,6 @@
 # Design spec
 
-Screenshots live in `docs/design/screenshots/`. Tokens live in `docs/design/tokens.css` (the app uses a copy in `src/styles/tokens.css`).
+Screenshots live in `docs/orig_claude_design/screenshots/`. Tokens live in `docs/orig_claude_design/tokens.css` (the app uses a copy in `src/styles/tokens.css`).
 Note: the screenshots were rendered without web fonts, so headings and body show a fallback serif and sans.
 The real fonts are Fraunces, Inter, and JetBrains Mono.
 
