@@ -44,3 +44,7 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 /playwright/.cache/
+
+# private owner notes (this repo is public)
+/docs/INFO_FILL.txt
+/docs/TO-DO-IDEAS.txt
