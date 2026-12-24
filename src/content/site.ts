@@ -13,7 +13,7 @@ export const site = {
   /** The owner supplies this file at public/resume.pdf. */
   resume: "/resume.pdf",
   description:
-    "[One sentence for search results and link previews: who you are and what you build.]",
+    "Peter Pulcini is a software developer in Toronto who builds Minecraft mods, games and websites.",
 } as const;
 
 export const socials: (Link & { handle: string })[] = [

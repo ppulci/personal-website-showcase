@@ -16,11 +16,11 @@ export const about = [
 ];
 
 export const now: Now = {
-  updated: "[date]",
+  updated: "2026-12-17",
   workingOn:
     "[What you're building right now, and the one thing that's giving you trouble.]",
-  playing: "[A game you're into, and a real opinion about it.]",
-  reading: "[A book or article, and what it made you think.]",
+  playing: "Clair Obscur: Expedition 33. [Your real opinion of it so far.]",
+  reading: "Sword of Destiny, the second Witcher book by Andrzej Sapkowski. [What it's making you think.]",
 };
 
 export const roles: Role[] = [

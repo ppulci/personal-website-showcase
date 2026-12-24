@@ -27,11 +27,15 @@ export function ProjectList({ projects }: { projects: Project[] }) {
       <p className="visually-hidden" aria-live="polite">
         {`Showing ${visible.length} ${visible.length === 1 ? "project" : "projects"}`}
       </p>
-      <div className={styles.cardGrid}>
-        {visible.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
-        ))}
-      </div>
+      {visible.length === 0 ? (
+        <p className="prose">Nothing here yet.</p>
+      ) : (
+        <div className={styles.cardGrid}>
+          {visible.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
+          ))}
+        </div>
+      )}
     </>
   );
 }
