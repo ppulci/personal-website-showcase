@@ -1,0 +1,3 @@
+- small animation when swapping from light and dark mode
+- unique pictures for light and dark mode
+- I want to provide you pictures and then you can help me decide which ones to keep and which ones fit our theme and vibe goals
