@@ -7,18 +7,18 @@ Question numbers match that file. Tick items off here as they reach the site.
 ## Home (`src/content/home.ts`)
 - [x] 1.4 Life outside code: what you do, and what you could talk about for an hour.
 - [x] 1.8 Work history: start, end, role and company for each job.
-- [ ] One line per job: what you mainly did there.
+- [x] One line per job: what you mainly did there.
 - [ ] A real photo, saved as `public/photo.jpg`.
 - [ ] The résumé, saved as `public/resume.pdf`. The download link is broken until then.
 
 ## Projects (`src/content/projects.ts`)
 - [x] 2.1 Cobblemon Grand Prix: one-line aside.
 - [x] 2.2 Cobblemon Grand Prix: who it's for, and the part you're proudest of.
-- [ ] 2.3 This website: one-line aside.
+- [x] 2.3 This website: one-line aside.
 - [x] 2.4 Chrollo: one-line aside.
 - [x] 2.5 The Grate Escape: one-line aside.
 - [x] 2.6 Dynamic Mining: on the site, described as retired.
-- [ ] Buster: which parts you built or coded yourself.
+- [x] Buster: which parts you built or coded yourself.
 - [ ] 2.7 Any projects that are missing.
 - [x] 2.8 Work project: entry removed, jobs are covered on Home.
 - [ ] 2.9 One open source contribution, or remove the entry.

@@ -28,7 +28,7 @@ export const projects: Project[] = [
     category: "Personal",
     year: "2026",
     title: "This website",
-    aside: "[A one-line aside.]",
+    aside: "My personal portfolio website.",
     story:
       "Rebuilt from scratch after malware got into the old site through a compromised repository. Next.js and TypeScript with plain CSS and almost no dependencies. Every package is vetted before it goes in, every page is tested for accessibility on each change, and nothing loads from a third party.",
     tags: ["Next.js", "TypeScript", "CSS", "Playwright"],
@@ -66,7 +66,7 @@ export const projects: Project[] = [
     title: "Buster, the laser tag robot",
     aside: "The TA called it \"refreshing\".",
     story:
-      "An autonomous robot that plays laser tag, built with teammates for a university course. We skipped the standard starter kit and made most of the frame from scrap and duct tape. Ultrasonic sensors spot objects, and infrared sensors keep it inside the arena. In the final, Buster landed a long shot in the last five seconds and secured me a 4.0 in the course. [Which parts you built or coded yourself.]",
+      "An autonomous robot that plays laser tag, built as a shared group project for a university course. We skipped the standard starter kit and made most of the frame from scrap and duct tape. Ultrasonic sensors spot objects, and infrared sensors keep it inside the arena. In the final, Buster landed a long shot in the last five seconds and secured me a 4.0 in the course. None of it was made with AI.",
     tags: ["C++", "Arduino", "Robotics"],
     links: [{ label: "Code (early labs)", href: "https://github.com/ppulci/arduinoCar" }],
   },

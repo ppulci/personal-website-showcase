@@ -26,7 +26,7 @@ export const now: Now = {
 };
 
 export const roles: Role[] = [
-  { start: "2026-05", role: "Software Developer", company: "416 Automation", summary: "[One line: what you mainly did at 416 Automation.]" },
-  { start: "2024-09", end: "2025-05", role: "Software Developer Intern", company: "Tenamint", summary: "[One line: what you mainly did at Tenamint.]" },
-  { start: "2023-09", end: "2024-01", role: "Software Developer Intern", company: "Lab2Client", summary: "[One line: what you mainly did at Lab2Client.]" },
+  { start: "2026-05", role: "Software Developer", company: "416 Automation", summary: "I build the software that runs inside automotive testing equipment. It's a safety-critical role: customers and end users need to have confidence in the equipment they buy and operate." },
+  { start: "2024-09", end: "2025-05", role: "Software Developer Intern", company: "Tenamint", summary: "I redesigned and rebuilt a fan engagement mobile app from top to bottom, both the user interface and the server responses behind it." },
+  { start: "2023-09", end: "2024-01", role: "Software Developer Intern", company: "Lab2Client", summary: "I built the pilot website for a startup that aims to give university researchers access to equipment outside their normal reach." },
 ];
