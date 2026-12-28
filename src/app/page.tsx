@@ -130,12 +130,11 @@ export default function HomePage() {
               <span className={styles.roleDates}>
                 {formatDate(role.start)} to {role.end ? formatDate(role.end) : "Present"}
               </span>
-              <span className={styles.roleName}>
-                {role.role}, {role.company}
-              </span>
-              <Link href="/projects" className={styles.roleLink}>
-                The work
-              </Link>
+              <div className={styles.roleDetails}>
+                <h3 className={styles.roleCompany}>{role.company}</h3>
+                <p className={styles.roleTitle}>{role.role}</p>
+                <p className={styles.roleSummary}>{role.summary}</p>
+              </div>
             </li>
           ))}
         </ul>

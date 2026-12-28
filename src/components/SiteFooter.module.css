@@ -1,11 +1,11 @@
 .footer {
   border-top: 1px solid var(--border);
-  padding-block: 28px;
+  padding-block: 20px;
 }
 
 @media (min-width: 720px) {
   .footer {
-    padding-block: 40px;
+    padding-block: 24px;
   }
 }
 
@@ -14,15 +14,40 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px 32px;
-  font-size: 16px;
+  gap: 8px 32px;
+  /* A whisper: small and softened, but still above 4.5:1 contrast in both themes. */
+  font-size: 13px;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--muted) 80%, var(--bg));
 }
 
 .fact {
-  max-width: 60ch;
-  color: var(--muted);
+  flex: 0 1 65ch;
   /* Low-key on purpose: always lowercase, however the fact is typed. */
   text-transform: lowercase;
+}
+
+.proof {
+  /* Taller tap area without changing the line height. */
+  padding-block: 10px;
+  color: inherit;
+  white-space: nowrap;
+}
+
+.aside {
+  display: grid;
+}
+
+/* Side by side only when both columns fit; the links and copyright then sit at the right edge. */
+@media (min-width: 1000px) {
+  .inner {
+    flex-wrap: nowrap;
+  }
+
+  .aside {
+    flex: none;
+    justify-items: end;
+  }
 }
 
 .links {
@@ -36,4 +61,10 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  color: inherit;
+}
+
+.proof:hover,
+.links a:hover {
+  color: var(--accent);
 }

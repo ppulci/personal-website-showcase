@@ -8,9 +8,12 @@
 
 export type Link = { label: string; href: string };
 
-export type ProjectCategory = "Work" | "Personal" | "Mod" | "Open Source";
+/** A footer fun fact. "prove it." links to `href`; `source` names it for screen readers. */
+export type FunFact = { text: string; source: string; href: string };
 
-type ProjectBase = {
+export type ProjectCategory = "Personal" | "Mod" | "Open Source";
+
+export type Project = {
   /** Stable id, used as the React key and for anchors (#slug). */
   slug: string;
   category: ProjectCategory;
@@ -18,26 +21,13 @@ type ProjectBase = {
   title: string;
   /** One-line italic serif aside under the title. */
   aside: string;
+  /** What you wanted, what broke, what you'd change, and how it turned out. */
+  story: string;
   tags: string[];
   links?: Link[];
   /** Shown in "Things I've built" on Home. Keep it to two. */
   featured?: boolean;
 };
-
-/** Personal, mod and open-source projects tell a short story. */
-export type StoryProject = ProjectBase & {
-  category: Exclude<ProjectCategory, "Work">;
-  story: string;
-};
-
-/** Work entries stay NDA-safe: the problem and what I did, no links needed. */
-export type WorkProject = ProjectBase & {
-  category: "Work";
-  problem: string;
-  whatIDid: string;
-};
-
-export type Project = StoryProject | WorkProject;
 
 export type Role = {
   start: string;
@@ -45,6 +35,8 @@ export type Role = {
   end?: string;
   role: string;
   company: string;
+  /** One line: what I mainly did there. Keep it NDA-safe. */
+  summary: string;
 };
 
 export type Now = {

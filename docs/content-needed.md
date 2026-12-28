@@ -5,8 +5,9 @@ Answers go in the owner's private notes (`docs/INFO_FILL.txt`, ignored by git), 
 Question numbers match that file. Tick items off here as they reach the site.
 
 ## Home (`src/content/home.ts`)
-- [ ] 1.4 Life outside code: what you do, and what you could talk about for an hour.
-- [ ] 1.8 Work history: start, end, role and company for each job.
+- [x] 1.4 Life outside code: what you do, and what you could talk about for an hour.
+- [x] 1.8 Work history: start, end, role and company for each job.
+- [ ] One line per job: what you mainly did there.
 - [ ] A real photo, saved as `public/photo.jpg`.
 - [ ] The résumé, saved as `public/resume.pdf`. The download link is broken until then.
 
@@ -15,10 +16,11 @@ Question numbers match that file. Tick items off here as they reach the site.
 - [ ] 2.2 Cobblemon Grand Prix: who it's for, and the part you're proudest of.
 - [ ] 2.3 This website: one-line aside.
 - [ ] 2.4 Chrollo: one-line aside.
-- [ ] 2.5 The Grate Escape: one-line aside.
-- [ ] 2.6 Dynamic Mining: confirm it stays off the site.
+- [x] 2.5 The Grate Escape: one-line aside.
+- [x] 2.6 Dynamic Mining: on the site, described as retired.
+- [ ] Buster: which parts you built or coded yourself.
 - [ ] 2.7 Any projects that are missing.
-- [ ] 2.8 One NDA-safe work project, or remove the entry.
+- [x] 2.8 Work project: entry removed, jobs are covered on Home.
 - [ ] 2.9 One open source contribution, or remove the entry.
 
 ## Roadmap (`src/content/roadmap.ts`)
@@ -29,8 +31,8 @@ Question numbers match that file. Tick items off here as they reach the site.
 ## Contact and footer
 - [ ] 4.1 What you're open to hearing about (`src/app/contact/page.tsx`).
 - [ ] 4.2 How quickly you usually reply (`src/app/contact/page.tsx` and `ContactForm.tsx`).
-- [ ] 4.3 LinkedIn profile link (`src/content/site.ts`).
-- [ ] 4.4 At least one fun fact (`src/content/funFacts.ts`).
+- [x] 4.3 LinkedIn profile link (`src/content/site.ts`).
+- [x] 4.4 At least one fun fact (`src/content/funFacts.ts`).
 
 ## Decisions
 - [ ] 5.1 Email provider for the contact form. **Blocks launch.**
