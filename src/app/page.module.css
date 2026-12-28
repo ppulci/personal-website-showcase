@@ -226,6 +226,15 @@
   color: var(--band-label);
 }
 
+/* One shared height, so a square icon and two portrait covers line up. */
+.bandImage {
+  width: auto;
+  height: 180px;
+  margin-block: 4px 8px;
+  align-self: flex-start;
+  border-radius: 6px;
+}
+
 .bandLink {
   align-self: flex-start;
   display: inline-flex;

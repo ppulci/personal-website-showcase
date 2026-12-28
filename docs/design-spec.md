@@ -25,7 +25,8 @@ Order: header, hero, About, Now band, featured projects, experience list, footer
    On desktop the photo (340x420, rounded) sits to the right; on mobile it goes below the buttons at about 200px tall.
 2. **About:** heading on the left, two short paragraphs on the right (stacked on mobile). Keep it brief.
 3. **Now band:** full-width dark green band. Heading "Now", "Updated [date]" on the right, three columns
-   (Working on, Playing, Reading) with a thin rule above each, and a link "See what's coming up next" to `/roadmap`.
+   (Working on, Playing, Reading) with a thin rule above each and one 180px-tall image
+   under each label (files in `public/now/`), and a link "See what's coming up next" to `/roadmap`.
    Three columns on desktop, stacked on mobile, edge to edge.
 4. **Things I've built:** two project cards side by side (one column on mobile), plus an "All projects" link.
 5. **Where I've worked:** one row per job: dates (mono), then company (serif), role (accent) and a one-line summary, each on its own line. No links.

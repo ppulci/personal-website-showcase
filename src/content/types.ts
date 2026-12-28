@@ -39,11 +39,17 @@ export type Role = {
   summary: string;
 };
 
+export type NowItem = {
+  text: string;
+  /** A file in public/now/. Give its real pixel size; CSS sets the display height. */
+  image: { src: string; alt: string; width: number; height: number };
+};
+
 export type Now = {
   updated: string;
-  workingOn: string;
-  playing: string;
-  reading: string;
+  workingOn: NowItem;
+  playing: NowItem;
+  reading: NowItem;
 };
 
 export type RoadmapStatus = "In progress" | "Planned" | "Paused" | "Shipped";

@@ -19,10 +19,21 @@ export const about = [
 
 export const now: Now = {
   updated: "2026-12-27",
-  workingOn:
-    "Cobblemon Grand Prix. The hard part is balancing difficulty and fun: if racing doesn't feel worth a player's time, no one will touch it.",
-  playing: "Clair Obscur: Expedition 33. Phenomenal. Truly one of a kind, with immaculate storytelling and one of the best scores ever produced for a video game.",
-  reading: "Sword of Destiny, the second Witcher book by Andrzej Sapkowski. I'm getting back into reading, and picking something you actually enjoy makes a night and day difference. School did literature a great disservice.",
+  workingOn: {
+    text:
+      "Cobblemon Grand Prix. The hard part is balancing difficulty and fun: if racing doesn't feel worth a player's time, no one will touch it.",
+    image: { src: "/now/cobblemon-grand-prix.png", alt: "Cobblemon Grand Prix icon: a Poké Ball in front of two crossed checkered flags", width: 440, height: 440 },
+  },
+  playing: {
+    text:
+      "Clair Obscur: Expedition 33. Phenomenal. Truly one of a kind, with immaculate storytelling and one of the best scores ever produced for a video game.",
+    image: { src: "/now/clair-obscur-expedition-33.jpg", alt: "Clair Obscur: Expedition 33 cover art", width: 600, height: 900 },
+  },
+  reading: {
+    text:
+      "Sword of Destiny, the second Witcher book by Andrzej Sapkowski. I'm getting back into reading, and picking something you actually enjoy makes a night and day difference. School did literature a great disservice.",
+    image: { src: "/now/sword-of-destiny.jpg", alt: "Sword of Destiny book cover", width: 328, height: 500 },
+  },
 };
 
 export const roles: Role[] = [

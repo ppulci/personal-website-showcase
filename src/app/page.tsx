@@ -7,6 +7,12 @@ import { site } from "@/content/site";
 import { formatDate, isoOrUndefined } from "@/lib/format";
 import styles from "./page.module.css";
 
+const nowColumns = [
+  { label: "Working on", item: now.workingOn },
+  { label: "Playing", item: now.playing },
+  { label: "Reading", item: now.reading },
+];
+
 export default function HomePage() {
   const featured = projects.filter((project) => project.featured).slice(0, 2);
 
@@ -83,18 +89,20 @@ export default function HomePage() {
             </span>
           </div>
           <div className={styles.bandColumns}>
-            <div className={styles.bandColumn}>
-              <h3 className={styles.bandLabel}>Working on</h3>
-              <p>{now.workingOn}</p>
-            </div>
-            <div className={styles.bandColumn}>
-              <h3 className={styles.bandLabel}>Playing</h3>
-              <p>{now.playing}</p>
-            </div>
-            <div className={styles.bandColumn}>
-              <h3 className={styles.bandLabel}>Reading</h3>
-              <p>{now.reading}</p>
-            </div>
+            {nowColumns.map(({ label, item }) => (
+              <div key={label} className={styles.bandColumn}>
+                <h3 className={styles.bandLabel}>{label}</h3>
+                <Image
+                  className={styles.bandImage}
+                  src={item.image.src}
+                  alt={item.image.alt}
+                  width={item.image.width}
+                  height={item.image.height}
+                  sizes="180px"
+                />
+                <p>{item.text}</p>
+              </div>
+            ))}
           </div>
           <Link href="/roadmap" className={styles.bandLink}>
             See what&apos;s coming up next
