@@ -76,7 +76,7 @@ Guinness World Records (part of #32) and the World Gold Council (#45). Two indep
 
 | # | Fact | What the source says | Source |
 |---|---|---|---|
-| 48 | The Statue of Liberty's copper skin is thinner than two stacked pennies. | "3/32 of an inch" (2.4 mm; a penny is 1.52 mm, so two are 3.04 mm) | [National Park Service](https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm) |
+| 48 | The Statue of Liberty's copper skin is only 3/32 of an inch thick. | "Thickness of copper sheeting: 3/32 of an inch" | [National Park Service](https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm) |
 | 49 | In 1893, the US Supreme Court ruled that tomatoes are vegetables for import taxes, even though they're botanically fruit. | "Botanically speaking, tomatoes are the fruit of a vine" | [Nix v. Hedden, via Cornell Law School](https://www.law.cornell.edu/supremecourt/text/149/304) |
 | 50 | Bend dry spaghetti and it usually snaps into three or more pieces. A 2018 study found that twisting it can make it break in two. | "dry spaghetti typically breaks into three or more pieces" | [PNAS, 2018](https://pubmed.ncbi.nlm.nih.gov/30104353/) |
 
@@ -89,4 +89,4 @@ Guinness World Records (part of #32) and the World Gold Council (#45). Two indep
 - **#42:** the comparison is with the Sun's surface, not its core.
 - **#45:** the World Gold Council is an industry body. USGS's own figure is about 10 years old and counts unmined gold.
 - **#32:** by weight, the Etruscan shrew is smaller.
-- **#48:** the Park Service page also says "the thickness of two pennies", which doesn't match its own measurement.
+- **#48:** the Park Service also calls this "the thickness of two pennies", but two pennies are thicker (3.04 mm against 2.4 mm), so the fact uses only the measurement.

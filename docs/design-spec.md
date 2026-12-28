@@ -30,7 +30,7 @@ Order: header, hero, About, Now band, featured projects, experience list, footer
 4. **Things I've built:** two project cards side by side (one column on mobile), plus an "All projects" link.
 5. **Where I've worked:** one row per job: dates (mono), then company (serif), role (accent) and a one-line summary, each on its own line. No links.
 6. **Footer:** "fun fact: ..." (all lowercase to stay low-key, one picked at random on each page load; replaces the name and year in the mockups), GitHub, LinkedIn, Privacy Policy,
-   and a copyright line under those links (bottom right on desktop). Each fact ends with a "prove it." link to its source. Small (13px) and softened on purpose: present, never the star of the show.
+   and "© 2026 Peter Pulcini" (year of first publication) under those links (bottom right on desktop). Each fact ends with a "prove it." link to its source. Small (13px) and softened on purpose: present, never the star of the show.
 
 ## Projects (`/projects`)
 - Intro: mono label, page headline with one italic word, one line of intro.

@@ -21,7 +21,7 @@ export function SiteFooter() {
               <Link href="/privacy_policy">Privacy Policy</Link>
             </li>
           </ul>
-          <p>{site.name} ©; designed and directed by me, built with Claude.</p>
+          <p>© 2026 {site.name}</p>
         </div>
       </div>
     </footer>

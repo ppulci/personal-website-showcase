@@ -236,7 +236,7 @@ export const funFacts: readonly [FunFact, ...FunFact[]] = [
     href: "https://www.usgs.gov/observatories/yvo/news/yellowstones-thermal-areas-numbers",
   },
   {
-    text: "The Statue of Liberty's copper skin is thinner than two stacked pennies.",
+    text: "The Statue of Liberty's copper skin is only 3/32 of an inch thick.",
     source: "National Park Service",
     href: "https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm",
   },
