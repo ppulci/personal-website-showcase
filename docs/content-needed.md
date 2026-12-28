@@ -12,10 +12,10 @@ Question numbers match that file. Tick items off here as they reach the site.
 - [ ] The résumé, saved as `public/resume.pdf`. The download link is broken until then.
 
 ## Projects (`src/content/projects.ts`)
-- [ ] 2.1 Cobblemon Grand Prix: one-line aside.
-- [ ] 2.2 Cobblemon Grand Prix: who it's for, and the part you're proudest of.
+- [x] 2.1 Cobblemon Grand Prix: one-line aside.
+- [x] 2.2 Cobblemon Grand Prix: who it's for, and the part you're proudest of.
 - [ ] 2.3 This website: one-line aside.
-- [ ] 2.4 Chrollo: one-line aside.
+- [x] 2.4 Chrollo: one-line aside.
 - [x] 2.5 The Grate Escape: one-line aside.
 - [x] 2.6 Dynamic Mining: on the site, described as retired.
 - [ ] Buster: which parts you built or coded yourself.
