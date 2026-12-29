@@ -1,5 +1,9 @@
 import type { LogEntry, PinnedPost, RoadmapItem } from "./types";
 
+/** The quarter each roadmap covers, shown in its heading. */
+export const roadmapQuarter = "Q1 2027";
+export const previousRoadmapQuarter = "Q4 2026";
+
 export const roadmapUpdated = "2026-12-29";
 
 /** Keep it to three to five items. Future plans live here, never as dated log posts. */

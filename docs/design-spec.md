@@ -42,7 +42,7 @@ Order: header, hero, About, Now band, featured projects, experience list, footer
 ## Roadmap (`/roadmap`)
 Top to bottom:
 1. Intro.
-2. **Roadmap tray:** 3-5 items with a status badge, title, and target quarter. Show "Last updated [date]".
+2. **Roadmap tray:** 3-5 items with a status badge, title, and target quarter. The heading names the quarter it covers. Show "Last updated [date]".
    Badges: In progress (filled accent), Planned (outlined), Paused (dashed outline, with one honest line why),
    Shipped (tint background, accent border, links to the project). A "Previous roadmap" disclosure goes below.
 3. **Pinned post:** "How I use AI, and where I don't", with an accent left border.

@@ -36,7 +36,7 @@ test("the previous roadmap opens on request", async ({ page }) => {
   await page.goto("/roadmap");
   const item = page.getByText("Terramon modpack v2.0");
   await expect(item).toBeHidden();
-  await page.getByText("Previous roadmap", { exact: true }).click();
+  await page.getByText("Previous roadmap, Q4 2026").click();
   await expect(item).toBeVisible();
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations).toEqual([]);

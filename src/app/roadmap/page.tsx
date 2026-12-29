@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageIntro } from "@/components/PageIntro";
-import { log, pinned, previousRoadmap, roadmap, roadmapUpdated } from "@/content/roadmap";
+import {
+  log,
+  pinned,
+  previousRoadmap,
+  previousRoadmapQuarter,
+  roadmap,
+  roadmapQuarter,
+  roadmapUpdated,
+} from "@/content/roadmap";
 import type { RoadmapItem, RoadmapStatus } from "@/content/types";
 import { formatDate, isoOrUndefined } from "@/lib/format";
 import { LogList } from "./LogList";
@@ -53,7 +61,7 @@ export default function RoadmapPage() {
       <section aria-labelledby="roadmap" className={styles.block}>
         <div className="section-head">
           <h2 id="roadmap" className="h2">
-            Roadmap
+            Roadmap, {roadmapQuarter}
           </h2>
           <span className="mono-meta">
             Last updated{" "}
@@ -62,7 +70,7 @@ export default function RoadmapPage() {
         </div>
         <RoadmapTray items={roadmap} />
         <details className={styles.previous}>
-          <summary className="link-strong">Previous roadmap</summary>
+          <summary className="link-strong">Previous roadmap, {previousRoadmapQuarter}</summary>
           <RoadmapTray items={previousRoadmap} />
         </details>
       </section>
