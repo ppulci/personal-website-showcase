@@ -2,20 +2,22 @@
 
 import { useState } from "react";
 import { FilterPills } from "@/components/FilterPills";
-import type { LogEntry } from "@/content/types";
+import type { LogEntry, LogTag } from "@/content/types";
 import { formatDate, isoOrUndefined } from "@/lib/format";
 import styles from "./roadmap.module.css";
 
-const FILTERS = ["All", "Project", "Learning", "Work", "Life", "Looking back"] as const;
-type Filter = (typeof FILTERS)[number];
+const TAGS: LogTag[] = ["Project", "Learning", "Work", "Life", "Looking back"];
+type Filter = "All" | LogTag;
 
 export function LogList({ entries }: { entries: LogEntry[] }) {
   const [filter, setFilter] = useState<Filter>("All");
+  // Only offer tags that have posts, so no filter leads to an empty list.
+  const filters: Filter[] = ["All", ...TAGS.filter((tag) => entries.some((entry) => entry.tag === tag))];
   const visible = filter === "All" ? entries : entries.filter((entry) => entry.tag === filter);
 
   return (
     <>
-      <FilterPills label="Filter the log" options={FILTERS} value={filter} onChange={setFilter} />
+      <FilterPills label="Filter the log" options={filters} value={filter} onChange={setFilter} />
       <p className="visually-hidden" aria-live="polite">
         {`Showing ${visible.length} ${visible.length === 1 ? "post" : "posts"}`}
       </p>

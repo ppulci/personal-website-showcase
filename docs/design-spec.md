@@ -44,7 +44,7 @@ Top to bottom:
 1. Intro.
 2. **Roadmap tray:** 3-5 items with a status badge, title, and target quarter. Show "Last updated [date]".
    Badges: In progress (filled accent), Planned (outlined), Paused (dashed outline, with one honest line why),
-   Shipped (tint background, accent border, links to the project). A "Past roadmaps" link goes below.
+   Shipped (tint background, accent border, links to the project). A "Previous roadmap" disclosure goes below.
 3. **Pinned post:** "How I use AI, and where I don't", with an accent left border.
 4. **The log:** filter pills (All, Project, Learning, Work, Life, Looking back) and dated entries newest first.
    Entry: date and tag (mono), title (serif), short text. Backdated posts are tagged "Looking back" and show

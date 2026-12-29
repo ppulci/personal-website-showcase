@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { funFacts } from "../src/content/funFacts";
 
@@ -29,6 +30,16 @@ test("project filters show one category at a time", async ({ page }) => {
 
   await page.getByRole("button", { name: "All" }).click();
   await expect(cards).toHaveCount(total);
+});
+
+test("the previous roadmap opens on request", async ({ page }) => {
+  await page.goto("/roadmap");
+  const item = page.getByText("Terramon modpack v2.0");
+  await expect(item).toBeHidden();
+  await page.getByText("Previous roadmap", { exact: true }).click();
+  await expect(item).toBeVisible();
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations).toEqual([]);
 });
 
 test("log filters by tag", async ({ page }) => {

@@ -1,17 +1,32 @@
 import type { LogEntry, PinnedPost, RoadmapItem } from "./types";
 
-export const roadmapUpdated = "[date]";
+export const roadmapUpdated = "2026-12-29";
 
 /** Keep it to three to five items. Future plans live here, never as dated log posts. */
 export const roadmap: RoadmapItem[] = [
-  { status: "In progress", title: "[Roadmap item]", target: "[quarter]" },
-  { status: "Planned", title: "[Roadmap item]", target: "[quarter]" },
-  { status: "Paused", title: "[Roadmap item]", note: "[One honest line on why.]" },
+  { status: "In progress", title: "Cobblemon Grand Prix: release" },
+  { status: "In progress", title: "The Grate Escape: shop update" },
   {
     status: "Shipped",
-    title: "[Roadmap item]",
-    link: { label: "See the project", href: "/projects" },
+    title: "Website portfolio: release",
+    link: { label: "See the project", href: "/projects#personal-website" },
   },
+  { status: "Planned", title: "Unnamed group dev project" },
+];
+
+/** The roadmap before this one, with each status as it stood then. When `roadmap` is replaced, move the old items here. */
+export const previousRoadmap: RoadmapItem[] = [
+  {
+    status: "Shipped",
+    title: "Deepslate Tweaks 26.3",
+    link: { label: "See the project", href: "/projects#deepslate-tweaks" },
+  },
+  {
+    status: "Shipped",
+    title: "Terramon modpack v2.0",
+    link: { label: "CurseForge", href: "https://www.curseforge.com/minecraft/modpacks/terramon-cobblemon" },
+  },
+  { status: "Planned", title: "Cobblemon Grand Prix" },
 ];
 
 export const pinned: PinnedPost = {

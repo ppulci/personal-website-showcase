@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageIntro } from "@/components/PageIntro";
-import { log, pinned, roadmap, roadmapUpdated } from "@/content/roadmap";
-import type { RoadmapStatus } from "@/content/types";
+import { log, pinned, previousRoadmap, roadmap, roadmapUpdated } from "@/content/roadmap";
+import type { RoadmapItem, RoadmapStatus } from "@/content/types";
 import { formatDate, isoOrUndefined } from "@/lib/format";
 import { LogList } from "./LogList";
 import subpage from "../subpage.module.css";
@@ -19,6 +19,26 @@ const badgeClass: Record<RoadmapStatus, string> = {
   Paused: styles.badgePaused,
   Shipped: styles.badgeShipped,
 };
+
+function RoadmapTray({ items }: { items: RoadmapItem[] }) {
+  return (
+    <ul className={styles.tray}>
+      {items.map((item, index) => (
+        <li key={`${item.title}-${index}`} className={styles.item}>
+          <span className={`${styles.badge} ${badgeClass[item.status]}`}>{item.status}</span>
+          <span className={styles.itemTitle}>{item.title}</span>
+          {item.target && <span className="mono-meta">Target: {item.target}</span>}
+          {item.note && <span className={styles.itemNote}>{item.note}</span>}
+          {item.link && (
+            <Link href={item.link.href} className={styles.itemLink}>
+              {item.link.label}
+            </Link>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function RoadmapPage() {
   return (
@@ -40,24 +60,11 @@ export default function RoadmapPage() {
             <time dateTime={isoOrUndefined(roadmapUpdated)}>{formatDate(roadmapUpdated)}</time>
           </span>
         </div>
-        <ul className={styles.tray}>
-          {roadmap.map((item, index) => (
-            <li key={`${item.title}-${index}`} className={styles.item}>
-              <span className={`${styles.badge} ${badgeClass[item.status]}`}>{item.status}</span>
-              <span className={styles.itemTitle}>{item.title}</span>
-              {item.target && <span className="mono-meta">Target: {item.target}</span>}
-              {item.note && <span className={styles.itemNote}>{item.note}</span>}
-              {item.link && (
-                <Link href={item.link.href} className={styles.itemLink}>
-                  {item.link.label}
-                </Link>
-              )}
-            </li>
-          ))}
-        </ul>
-        <a href="#" className={`link-strong ${styles.pastLink}`}>
-          Past roadmaps
-        </a>
+        <RoadmapTray items={roadmap} />
+        <details className={styles.previous}>
+          <summary className="link-strong">Previous roadmap</summary>
+          <RoadmapTray items={previousRoadmap} />
+        </details>
       </section>
 
       <section aria-labelledby="pinned">

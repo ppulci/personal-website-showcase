@@ -109,17 +109,24 @@
   color: var(--muted);
 }
 
-.itemLink,
-.pastLink {
+.itemLink {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   font-size: 16px;
 }
 
-.pastLink {
-  align-self: flex-start;
-  font-size: inherit;
+.previous summary {
+  width: fit-content;
+  padding: 10px 0;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.previous .tray {
+  margin-top: 8px;
 }
 
 /* ---------- Pinned post ---------- */
