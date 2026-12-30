@@ -23,7 +23,6 @@ export const projects: Project[] = [
     tags: ["Next.js", "TypeScript", "CSS", "Playwright"],
     links: [
       { label: "Code", href: "https://github.com/ppulci/personal-website-showcase" },
-      { label: "Read the build log", href: "/roadmap" },
     ],
   },
   {

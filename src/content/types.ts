@@ -1,5 +1,5 @@
 /**
- * Content types for the whole site. Adding a project, roadmap item or log post
+ * Content types for the whole site. Adding a project or roadmap item
  * means adding an entry to one of the files in this folder.
  *
  * Dates are ISO strings ("2026-12-16" or "2026-12") once real content exists.
@@ -54,30 +54,22 @@ export type Now = {
   reading: string;
 };
 
-export type RoadmapStatus = "In progress" | "Planned" | "Paused" | "Shipped";
+/** Projects end as Shipped; books and practice goals end as Done. */
+export type RoadmapStatus = "In progress" | "Planned" | "Paused" | "Shipped" | "Done";
 
 export type RoadmapItem = {
   status: RoadmapStatus;
   title: string;
-  /** Target quarter, e.g. "Q1 2027". Used for In progress and Planned. */
-  target?: string;
+  /** How far along a countable goal is, e.g. "12 of 50 solved". */
+  progress?: string;
   /** One honest line on why. Used for Paused. */
   note?: string;
-  /** Link to the project. Used for Shipped. */
+  /** Link to the result, such as the project. */
   link?: Link;
 };
 
-export type LogTag = "Project" | "Learning" | "Work" | "Life" | "Looking back";
-
-export type LogEntry = {
-  /** The date the post is about. Newest first. */
-  date: string;
-  tag: LogTag;
-  title: string;
-  body: string;
-  /** For "Looking back" posts: the real date the post was written. */
-  written?: string;
-};
+/** One area of the roadmap, such as Projects or Reading. */
+export type RoadmapGroup = { area: string; items: RoadmapItem[] };
 
 export type PinnedPost = {
   title: string;

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageIntro } from "@/components/PageIntro";
 import {
-  log,
   pinned,
   previousRoadmap,
   previousRoadmapQuarter,
@@ -10,15 +9,14 @@ import {
   roadmapQuarter,
   roadmapUpdated,
 } from "@/content/roadmap";
-import type { RoadmapItem, RoadmapStatus } from "@/content/types";
+import type { RoadmapGroup, RoadmapStatus } from "@/content/types";
 import { formatDate, isoOrUndefined } from "@/lib/format";
-import { LogList } from "./LogList";
 import subpage from "../subpage.module.css";
 import styles from "./roadmap.module.css";
 
 export const metadata: Metadata = {
   title: "Roadmap",
-  description: "[One line for search results: what's on this page.]",
+  description: "[Draft: What Peter Pulcini is building, reading and practicing this quarter, with progress on each goal.]",
 };
 
 const badgeClass: Record<RoadmapStatus, string> = {
@@ -26,25 +24,33 @@ const badgeClass: Record<RoadmapStatus, string> = {
   Planned: styles.badgePlanned,
   Paused: styles.badgePaused,
   Shipped: styles.badgeShipped,
+  Done: styles.badgeShipped,
 };
 
-function RoadmapTray({ items }: { items: RoadmapItem[] }) {
+function RoadmapTray({ groups }: { groups: RoadmapGroup[] }) {
   return (
-    <ul className={styles.tray}>
-      {items.map((item, index) => (
-        <li key={`${item.title}-${index}`} className={styles.item}>
-          <span className={`${styles.badge} ${badgeClass[item.status]}`}>{item.status}</span>
-          <span className={styles.itemTitle}>{item.title}</span>
-          {item.target && <span className="mono-meta">Target: {item.target}</span>}
-          {item.note && <span className={styles.itemNote}>{item.note}</span>}
-          {item.link && (
-            <Link href={item.link.href} className={styles.itemLink}>
-              {item.link.label}
-            </Link>
-          )}
-        </li>
+    <div className={styles.tray}>
+      {groups.map(({ area, items }) => (
+        <div key={area} className={styles.group}>
+          <h3 className={styles.area}>{area}</h3>
+          <ul className={styles.items}>
+            {items.map((item) => (
+              <li key={item.title} className={styles.item}>
+                <span className={`${styles.badge} ${badgeClass[item.status]}`}>{item.status}</span>
+                <span className={styles.itemTitle}>{item.title}</span>
+                {item.progress && <span className="mono-meta">{item.progress}</span>}
+                {item.note && <span className={styles.itemNote}>{item.note}</span>}
+                {item.link && (
+                  <Link href={item.link.href} className={styles.itemLink}>
+                    {item.link.label}
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
       ))}
-    </ul>
+    </div>
   );
 }
 
@@ -55,7 +61,7 @@ export default function RoadmapPage() {
         label="Roadmap"
         titleStart="What I'm up to, "
         titleAccent="in order"
-        intro="[A line on what lives here: roadmap first, then a dated log of releases, lessons, and life.]"
+        intro="[Draft: What I'm building, reading and practicing this quarter, and how far along I am.]"
       />
 
       <section aria-labelledby="roadmap" className={styles.block}>
@@ -68,10 +74,10 @@ export default function RoadmapPage() {
             <time dateTime={isoOrUndefined(roadmapUpdated)}>{formatDate(roadmapUpdated)}</time>
           </span>
         </div>
-        <RoadmapTray items={roadmap} />
+        <RoadmapTray groups={roadmap} />
         <details className={styles.previous}>
           <summary className="link-strong">Previous roadmap, {previousRoadmapQuarter}</summary>
-          <RoadmapTray items={previousRoadmap} />
+          <RoadmapTray groups={previousRoadmap} />
         </details>
       </section>
 
@@ -83,13 +89,6 @@ export default function RoadmapPage() {
           </h2>
           <p className="prose">{pinned.body}</p>
         </article>
-      </section>
-
-      <section aria-labelledby="log" className={styles.block}>
-        <h2 id="log" className="h2">
-          The log
-        </h2>
-        <LogList entries={log} />
       </section>
     </div>
   );

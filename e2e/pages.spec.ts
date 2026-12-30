@@ -42,14 +42,6 @@ test("the previous roadmap opens on request", async ({ page }) => {
   expect(violations).toEqual([]);
 });
 
-test("log filters by tag", async ({ page }) => {
-  await page.goto("/roadmap");
-  await page.getByRole("button", { name: "Looking back" }).click();
-  const entries = page.getByRole("list").filter({ has: page.locator("article") }).locator("article");
-  await expect(entries).toHaveCount(1);
-  await expect(entries.first()).toContainText("Written");
-});
-
 test.describe("contact form", () => {
   test("shows errors for empty fields without losing focus order", async ({ page }) => {
     await page.goto("/contact");
