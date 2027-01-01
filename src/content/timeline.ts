@@ -96,10 +96,12 @@ export const timeline: TimelineEntry[] = [
   },
 ];
 
-/** Things I'm partway through. Keep it to four. A finished one moves into `timeline`. */
+/**
+ * Long-running totals, updated by hand. Keep it to three.
+ * What I'm playing or reading right now belongs in "Now" on Home, not here.
+ */
 export const counters: Counter[] = [
+  { label: "Mods", value: "400,000+", detail: "downloads" },
   { label: "LeetCode", value: "[number]", detail: "questions solved" },
-  { label: "Books", value: "Book 2", detail: "of The Witcher: Sword of Destiny" },
-  { label: "Game", value: "[how far in]", detail: "Clair Obscur: Expedition 33" },
-  { label: "Show", value: "[season]", detail: "[show name]" },
+  { label: "The Witcher", value: "[number] of [total]", detail: "books read" },
 ];

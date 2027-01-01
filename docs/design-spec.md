@@ -45,7 +45,8 @@ Shows how the owner got here and what they're like, not just plans. Replaces the
 2. **Up next:** up to three plans in a tray, with "Last updated [date]". Plans appear nowhere else on the page.
 3. **So far:** things that have happened, newest first, grouped by year along a thin vertical line with a dot per entry.
    Entry: type tag and month if known (mono), title (serif, linked where there's something to see), and one line of opinion, lesson or result.
-4. **Still going:** up to four counters (LeetCode, a book series, a game, a show), updated by hand. Words and numbers, no progress bars.
+4. **Still going:** three long-running totals (mod downloads, LeetCode, a book series), updated by hand. Words and numbers, no progress bars.
+   Nothing here repeats the Now band on Home, which covers the current book and game.
 
 ## Contact (`/contact`)
 - Intro, then two columns on desktop: the form (name, email, message, "Send message") and a side column with
