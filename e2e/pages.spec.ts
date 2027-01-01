@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { funFacts } from "../src/content/funFacts";
+import { counters } from "../src/content/timeline";
 
 test("home has the sections in the designed order", async ({ page }) => {
   await page.goto("/");
@@ -33,7 +34,11 @@ test("project filters show one category at a time", async ({ page }) => {
 
 test("the timeline shows plans, then history with the newest year first, then counters", async ({ page }) => {
   await page.goto("/timeline");
-  await expect(page.getByRole("heading", { level: 2 })).toHaveText(["Up next", "So far", "Still going"]);
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText([
+    "Up next",
+    "So far",
+    ...(counters.length > 1 ? ["Still going"] : []),
+  ]);
   const years = await page.getByRole("heading", { level: 3 }).allTextContents();
   expect(years.length).toBeGreaterThan(1);
   expect(years).toEqual([...new Set(years)].sort().reverse());

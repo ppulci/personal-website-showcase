@@ -24,10 +24,10 @@ Question numbers match that file. Tick items off here as they reach the site.
 - [ ] 2.9 One open source contribution, or remove the entry.
 
 ## Timeline (`src/content/timeline.ts`)
-- [ ] 3.1 LeetCode questions solved, and Witcher books read out of how many.
+- [ ] 3.1 LeetCode questions solved, and Witcher books read out of how many. "Still going" is hidden until then.
 - [ ] 3.2 One or two books or games finished, each with a one-line opinion.
 - [ ] 3.3 Rough months for the projects, and the start and end of the degree.
-- [ ] 3.4 Approve the draft intro line and search description.
+- [x] 3.4 Approve the draft intro line and search description.
 
 ## Contact and footer
 - [ ] 4.1 What you're open to hearing about (`src/app/contact/page.tsx`).

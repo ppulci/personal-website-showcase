@@ -30,12 +30,6 @@ export const timeline: TimelineEntry[] = [
     line: "More than 170 mods, and most of the work is making them feel like one game.",
   },
   {
-    date: "2026",
-    tag: "Book",
-    title: "[A book you finished]",
-    line: "[What you thought of it, in one blunt line.]",
-  },
-  {
     date: "2026-05",
     tag: "Work",
     title: "Joined 416 Automation as a Software Developer",
@@ -100,9 +94,9 @@ export const timeline: TimelineEntry[] = [
 /**
  * Long-running totals, updated by hand. Keep it to three.
  * What I'm playing or reading right now belongs in "Now" on Home, not here.
+ * The section stays hidden until there are at least two. Waiting on numbers for:
+ * LeetCode (questions solved) and The Witcher (books read, out of how many).
  */
 export const counters: Counter[] = [
   { label: "Mods", value: "400,000+", detail: "downloads" },
-  { label: "LeetCode", value: "[number]", detail: "questions solved" },
-  { label: "The Witcher", value: "[number] of [total]", detail: "books read" },
 ];

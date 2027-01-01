@@ -9,7 +9,7 @@ import styles from "./timeline.module.css";
 
 export const metadata: Metadata = {
   title: "Timeline",
-  description: "[Draft: How Peter Pulcini got here: projects, jobs, books and games, newest first.]",
+  description: "How Peter Pulcini got here: projects and jobs, newest first.",
 };
 
 const monthName = new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" });
@@ -31,7 +31,7 @@ export default function TimelinePage() {
         label="Timeline"
         titleStart="What I'm up to, "
         titleAccent="in order"
-        intro="[Draft: What's next, how I got here, and what I'm partway through.]"
+        intro="What's next, how I got here, and what I'm partway through."
       />
 
       <section aria-labelledby="up-next" className={styles.block}>
@@ -84,20 +84,22 @@ export default function TimelinePage() {
         </div>
       </section>
 
-      <section aria-labelledby="counters" className={styles.block}>
-        <h2 id="counters" className="h2">
-          Still going
-        </h2>
-        <ul className={styles.counters}>
-          {counters.map(({ label, value, detail }) => (
-            <li key={label} className={styles.counter}>
-              <span className="mono-label">{label}</span>
-              <span className={styles.value}>{value}</span>
-              <span className={styles.detail}>{detail}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {counters.length > 1 && (
+        <section aria-labelledby="counters" className={styles.block}>
+          <h2 id="counters" className="h2">
+            Still going
+          </h2>
+          <ul className={styles.counters}>
+            {counters.map(({ label, value, detail }) => (
+              <li key={label} className={styles.counter}>
+                <span className="mono-label">{label}</span>
+                <span className={styles.value}>{value}</span>
+                <span className={styles.detail}>{detail}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }
