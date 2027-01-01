@@ -1,5 +1,5 @@
 /**
- * Content types for the whole site. Adding a project or roadmap item
+ * Content types for the whole site. Adding a project or timeline entry
  * means adding an entry to one of the files in this folder.
  *
  * Dates are ISO strings ("2026-12-16" or "2026-12") once real content exists.
@@ -54,24 +54,18 @@ export type Now = {
   reading: string;
 };
 
-/** Projects end as Shipped; books and practice goals end as Done. */
-export type RoadmapStatus = "In progress" | "Planned" | "Paused" | "Shipped" | "Done";
+export type TimelineTag = "Project" | "Work" | "School" | "Book" | "Game" | "Show" | "Life";
 
-export type RoadmapItem = {
-  status: RoadmapStatus;
+export type TimelineEntry = {
+  /** "2026-05", or just "2026" when the month isn't known. */
+  date: string;
+  tag: TimelineTag;
   title: string;
-  /** How far along a countable goal is, e.g. "12 of 50 solved". */
-  progress?: string;
-  /** One honest line on why. Used for Paused. */
-  note?: string;
-  /** Link to the result, such as the project. */
-  link?: Link;
+  /** Where the title links, if anywhere. */
+  href?: string;
+  /** One line: an opinion, a lesson or a result. */
+  line: string;
 };
 
-/** One area of the roadmap, such as Projects or Reading. */
-export type RoadmapGroup = { area: string; items: RoadmapItem[] };
-
-export type PinnedPost = {
-  title: string;
-  body: string;
-};
+/** Something countable that's still going, e.g. LeetCode, 42, "questions solved". */
+export type Counter = { label: string; value: string; detail: string };

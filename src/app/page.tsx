@@ -96,7 +96,7 @@ export default function HomePage() {
               <p>{now.reading}</p>
             </div>
           </div>
-          <Link href="/roadmap" className={styles.bandLink}>
+          <Link href="/timeline" className={styles.bandLink}>
             See what&apos;s coming up next
           </Link>
         </div>

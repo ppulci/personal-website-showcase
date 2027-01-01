@@ -24,6 +24,6 @@ export const socials: (Link & { handle: string })[] = [
 export const navLinks: Link[] = [
   { label: "Home", href: "/" },
   { label: "Projects", href: "/projects" },
-  { label: "Roadmap", href: "/roadmap" },
+  { label: "Timeline", href: "/timeline" },
   { label: "Contact", href: "/contact" },
 ];

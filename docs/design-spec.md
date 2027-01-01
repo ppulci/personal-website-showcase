@@ -12,7 +12,7 @@ The real fonts are Fraunces, Inter, and JetBrains Mono.
 - One dark band per page at most (the Now band on Home). The footer stays light.
 
 ## Navigation
-- Desktop: name on the left, links on the right (Home, Projects, Roadmap, Contact), current page bold and underlined.
+- Desktop: name on the left, links on the right (Home, Projects, Timeline, Contact), current page bold and underlined.
 - Mobile (under ~720px): name on the left, a labeled "Menu" button with a three-line icon on the right.
   The button opens a full-width panel under the header with 56px rows; the label becomes "Close" while open.
   Use `aria-expanded` and make the panel keyboard reachable. Research (Nielsen Norman Group) found hidden navigation
@@ -25,7 +25,7 @@ Order: header, hero, About, Now band, featured projects, experience list, footer
    On desktop the photo (340x420, rounded) sits to the right; on mobile it goes below the buttons at about 200px tall.
 2. **About:** heading on the left, two short paragraphs on the right (stacked on mobile). Keep it brief.
 3. **Now band:** full-width dark green band. Heading "Now", "Updated [date]" on the right, three columns
-   (Working on, Playing, Reading) with a thin rule above each, and a link "See what's coming up next" to `/roadmap`.
+   (Working on, Playing, Reading) with a thin rule above each, and a link "See what's coming up next" to `/timeline`.
    Three columns on desktop, stacked on mobile, edge to edge.
 4. **Things I've built:** two project cards side by side (one column on mobile), plus an "All projects" link.
 5. **Where I've worked:** compact rows: dates (mono), role and company (serif), "The work" link to `/projects`.
@@ -39,17 +39,13 @@ Order: header, hero, About, Now band, featured projects, experience list, footer
   what broke, what you'd change, outcome), tech tags, links (live demo, code, download, release notes).
 - Work entries use "The problem / What I did" and stay NDA-safe, with no links needed.
 
-## Roadmap (`/roadmap`)
-Top to bottom:
+## Timeline (`/timeline`)
+Shows how the owner got here and what they're like, not just plans. Replaces the Roadmap page and its log in the mockups (owner's choice).
 1. Intro.
-2. **Roadmap tray:** goals for the quarter, grouped by area (Projects, Reading, Practice), to show progress and growth.
-   About four items per area, each with a status badge, a title and, for countable goals, progress in words ("12 of 50 solved").
-   No progress bars. The heading names the quarter it covers. Show "Last updated [date]".
-   Badges: In progress (filled accent), Planned (outlined), Paused (dashed outline, with one honest line why),
-   Shipped, or Done for reading and practice (tint background, accent border, links to the project). A "Previous roadmap" disclosure goes below.
-3. **Pinned post:** "How I use AI, and where I don't", with an accent left border.
-
-The mockups also show a dated log below the pinned post. The owner removed it: the site has no blog.
+2. **Up next:** up to three plans in a tray, with "Last updated [date]". Plans appear nowhere else on the page.
+3. **So far:** things that have happened, newest first, grouped by year along a thin vertical line with a dot per entry.
+   Entry: type tag and month if known (mono), title (serif, linked where there's something to see), and one line of opinion, lesson or result.
+4. **Still going:** up to four counters (LeetCode, a book series, a game, a show), updated by hand. Words and numbers, no progress bars.
 
 ## Contact (`/contact`)
 - Intro, then two columns on desktop: the form (name, email, message, "Send message") and a side column with
@@ -63,8 +59,7 @@ The mockups also show a dated log below the pinned post. The owner removed it: t
 - **Pill filter:** 44px min height, fully rounded; active uses accent fill.
 - **Card:** `--surface` background, 1px `--border`, 12px radius, 24px padding (20px on mobile).
 - **Tag:** mono 12-13px, 1px `--tag-border`, 4px radius.
-- **Status badge:** mono, uppercase, 4px radius (see Roadmap).
-- **Tray:** `--tint` background, 16px radius, holds roadmap items and the photo placeholder.
+- **Tray:** `--tint` background, 16px radius, holds the Up next items and the photo placeholder.
 
 ## Writing voice (for placeholder replacement and any microcopy)
 First person, plain, direct. An enthusiastic storyteller with a blunt streak: open with the moment or problem,
