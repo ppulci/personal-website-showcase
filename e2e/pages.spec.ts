@@ -78,10 +78,13 @@ test("the footer fun fact is picked again on each page load", async ({ page }) =
     sessionStorage.setItem("load", String(load + 1));
     Math.random = () => (load % 2 ? 0.999 : 0);
   });
+  const proof = page.getByRole("contentinfo").getByRole("link", { name: /^prove it\./ });
   await page.goto("/");
-  await expect(fact).toHaveText(`fun fact: ${funFacts[0]}`);
+  await expect(fact).toContainText(`fun fact: ${funFacts[0].text} prove it.`);
+  await expect(proof).toHaveAttribute("href", funFacts[0].href);
   await page.reload();
-  await expect(fact).toHaveText(`fun fact: ${funFacts.at(-1)}`);
+  await expect(fact).toContainText(`fun fact: ${funFacts.at(-1)!.text} prove it.`);
+  await expect(proof).toHaveAttribute("href", funFacts.at(-1)!.href);
 });
 
 test("no page exposes an email address", async ({ request }) => {

@@ -27,14 +27,7 @@ export function ProjectCard({ project, headingLevel = "h2", compact = false }: P
       </div>
       <Heading className={styles.title}>{project.title}</Heading>
       <p className={styles.aside}>{project.aside}</p>
-      {project.category === "Work" ? (
-        <p className={styles.body}>
-          <strong>The problem:</strong> {project.problem} <strong>What I did:</strong>{" "}
-          {project.whatIDid}
-        </p>
-      ) : (
-        <p className={styles.body}>{project.story}</p>
-      )}
+      <p className={styles.body}>{project.story}</p>
       <ul className="tag-list" aria-label="Technologies">
         {project.tags.map((tag, index) => (
           <li key={`${tag}-${index}`} className="tag">

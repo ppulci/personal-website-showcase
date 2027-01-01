@@ -26,7 +26,7 @@ export const timeline: TimelineEntry[] = [
     date: "2026",
     tag: "Project",
     title: "Released Terramon v2.0",
-    href: "https://www.curseforge.com/minecraft/modpacks/terramon-cobblemon",
+    href: "/projects#terramon",
     line: "More than 170 mods, and most of the work is making them feel like one game.",
   },
   {
@@ -65,6 +65,7 @@ export const timeline: TimelineEntry[] = [
     date: "2024",
     tag: "School",
     title: "Built Buster, the laser tag robot",
+    href: "/projects#buster",
     line: "In the final, Buster landed a long shot in the last five seconds.",
   },
   {
@@ -84,7 +85,7 @@ export const timeline: TimelineEntry[] = [
     date: "2022",
     tag: "Project",
     title: "Released Dynamic Mining, my first mod ever",
-    href: "https://www.curseforge.com/minecraft/mc-mods/dynamic-mining",
+    href: "/projects#dynamic-mining",
     line: "Now retired. Looking back, I don't feel it adds much to the game.",
   },
   {

@@ -17,7 +17,8 @@ export default function ProjectsPage() {
         titleStart="Everything I've "
         titleAccent="actually"
         titleEnd=" built"
-        intro="[A line on how this page works: the full history, newest first, with the messy parts left in.]"
+        intro="helplessly addicted to developing the things I see in my head."
+        introAside
       />
       <ProjectList projects={projects} />
     </div>

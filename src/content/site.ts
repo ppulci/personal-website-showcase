@@ -18,7 +18,7 @@ export const site = {
 
 export const socials: (Link & { handle: string })[] = [
   { label: "GitHub", handle: "ppulci", href: "https://github.com/ppulci" },
-  { label: "LinkedIn", handle: "[username]", href: "#" },
+  { label: "LinkedIn", handle: "peter-pulcini", href: "https://www.linkedin.com/in/peter-pulcini/" },
 ];
 
 export const navLinks: Link[] = [
