@@ -30,11 +30,10 @@ export const projects: Project[] = [
     title: "This website",
     aside: "My personal portfolio website.",
     story:
-      "Rebuilt from scratch after malware got into the old site through a compromised repository. Next.js and TypeScript with plain CSS and almost no dependencies. Every package is vetted before it goes in, every page is tested for accessibility on each change, and nothing loads from a third party.",
+      "Built with Next.js and TypeScript, with plain CSS and almost no dependencies. Every package is vetted before it goes in, every page is tested for accessibility on each change, and nothing loads from a third party.",
     tags: ["Next.js", "TypeScript", "CSS", "Playwright"],
     links: [
       { label: "Code", href: "https://github.com/ppulci/personal-website-showcase" },
-      { label: "Read the build log", href: "/roadmap" },
     ],
   },
   {

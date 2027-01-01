@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { funFacts } from "../src/content/funFacts";
+import { counters } from "../src/content/timeline";
 
 test("home has the sections in the designed order", async ({ page }) => {
   await page.goto("/");
@@ -31,12 +32,16 @@ test("project filters show one category at a time", async ({ page }) => {
   await expect(cards).toHaveCount(total);
 });
 
-test("log filters by tag", async ({ page }) => {
-  await page.goto("/roadmap");
-  await page.getByRole("button", { name: "Looking back" }).click();
-  const entries = page.getByRole("list").filter({ has: page.locator("article") }).locator("article");
-  await expect(entries).toHaveCount(1);
-  await expect(entries.first()).toContainText("Written");
+test("the timeline shows plans, then history with the newest year first, then counters", async ({ page }) => {
+  await page.goto("/timeline");
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText([
+    "Up next",
+    "So far",
+    ...(counters.length > 1 ? ["Still going"] : []),
+  ]);
+  const years = await page.getByRole("heading", { level: 3 }).allTextContents();
+  expect(years.length).toBeGreaterThan(1);
+  expect(years).toEqual([...new Set(years)].sort().reverse());
 });
 
 test.describe("contact form", () => {
@@ -88,7 +93,7 @@ test("the footer fun fact is picked again on each page load", async ({ page }) =
 });
 
 test("no page exposes an email address", async ({ request }) => {
-  for (const path of ["/", "/projects", "/roadmap", "/contact", "/privacy_policy"]) {
+  for (const path of ["/", "/projects", "/timeline", "/contact", "/privacy_policy"]) {
     const html = await (await request.get(path)).text();
     expect(html, path).not.toMatch(/mailto:|[\w.+-]+@[\w-]+\.[a-z]{2,}/i);
   }

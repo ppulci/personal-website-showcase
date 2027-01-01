@@ -1,5 +1,5 @@
 /**
- * Content types for the whole site. Adding a project, roadmap item or log post
+ * Content types for the whole site. Adding a project or timeline entry
  * means adding an entry to one of the files in this folder.
  *
  * Dates are ISO strings ("2026-12-16" or "2026-12") once real content exists.
@@ -52,32 +52,18 @@ export type Now = {
   reading: NowItem;
 };
 
-export type RoadmapStatus = "In progress" | "Planned" | "Paused" | "Shipped";
+export type TimelineTag = "Project" | "Work" | "School" | "Book" | "Game" | "Show" | "Life";
 
-export type RoadmapItem = {
-  status: RoadmapStatus;
-  title: string;
-  /** Target quarter, e.g. "Q1 2027". Used for In progress and Planned. */
-  target?: string;
-  /** One honest line on why. Used for Paused. */
-  note?: string;
-  /** Link to the project. Used for Shipped. */
-  link?: Link;
-};
-
-export type LogTag = "Project" | "Learning" | "Work" | "Life" | "Looking back";
-
-export type LogEntry = {
-  /** The date the post is about. Newest first. */
+export type TimelineEntry = {
+  /** "2026-05", or just "2026" when the month isn't known. */
   date: string;
-  tag: LogTag;
+  tag: TimelineTag;
   title: string;
-  body: string;
-  /** For "Looking back" posts: the real date the post was written. */
-  written?: string;
+  /** Where the title links, if anywhere. */
+  href?: string;
+  /** One line: an opinion, a lesson or a result. */
+  line: string;
 };
 
-export type PinnedPost = {
-  title: string;
-  body: string;
-};
+/** Something countable that's still going, e.g. LeetCode, 42, "questions solved". */
+export type Counter = { label: string; value: string; detail: string };

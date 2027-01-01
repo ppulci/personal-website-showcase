@@ -6,13 +6,13 @@ test.describe("desktop navigation", () => {
   test("links are visible and the current page is marked", async ({ page }) => {
     await page.goto("/projects");
     const nav = page.getByRole("navigation", { name: "Main" });
-    await expect(nav.getByRole("link")).toHaveText(["Home", "Projects", "Roadmap", "Contact"]);
+    await expect(nav.getByRole("link")).toHaveText(["Home", "Projects", "Timeline", "Contact"]);
     await expect(nav.getByRole("link", { name: "Projects" })).toHaveAttribute("aria-current", "page");
     await expect(page.getByRole("button", { name: "Menu" })).toBeHidden();
 
-    await nav.getByRole("link", { name: "Roadmap" }).click();
-    await expect(page).toHaveURL("/roadmap");
-    await expect(nav.getByRole("link", { name: "Roadmap" })).toHaveAttribute("aria-current", "page");
+    await nav.getByRole("link", { name: "Timeline" }).click();
+    await expect(page).toHaveURL("/timeline");
+    await expect(nav.getByRole("link", { name: "Timeline" })).toHaveAttribute("aria-current", "page");
   });
 });
 

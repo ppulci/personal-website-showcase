@@ -18,11 +18,11 @@ Calm evergreen on warm off-white, one accent color, restrained layout. Personali
 ## Stack (decided by the owner)
 Next.js with TypeScript, hosted on Vercel. Use the App Router. Fonts through `next/font/google`:
 Fraunces (headings), Inter (body), JetBrains Mono (dates, tags, labels).
-Suggested: keep Projects, Roadmap, and log posts as Markdown/MDX files in the repo, so adding a post is adding a file.
+Suggested: keep Projects and Timeline content in typed files in the repo.
 
 ## Pages
-`/` Home, `/projects` Projects, `/roadmap` Roadmap (roadmap plus dated log), `/contact` Contact.
-Nav labels: Home, Projects, Roadmap, Contact.
+`/` Home, `/projects` Projects, `/timeline` Timeline (up next, what has happened so far, and a few counters; no blog; replaces the Roadmap in the mockups), `/contact` Contact.
+Nav labels: Home, Projects, Timeline, Contact.
 
 ## Rules
 - Reproduce the screenshots closely: layout, spacing, type, color. Use `docs/orig_claude_design/tokens.css` as the source of truth for values.
@@ -41,16 +41,16 @@ Nav labels: Home, Projects, Roadmap, Contact.
 - Privacy policy (`/privacy_policy`): email provider, message retention period, and effective date. See `docs/launch-checklist.md`,
   which also says when the policy must be updated.
 - Contact form delivery (email provider and spam protection).
-- Domain name, analytics (privacy-friendly or none), and whether to add an RSS feed for the log.
+- Domain name and analytics (privacy-friendly or none).
 - Résumé PDF and photo (owner supplies; the file path is `/resume.pdf`).
-- Real copy, projects, roles, and roadmap items.
+- Real copy, projects, roles, and timeline entries.
 
 ## Dependency policy (goal: as few external dependencies as possible)
 - Allowed by default: next, react, react-dom, typescript, and the types they need. Everything else needs a one-line justification in the PR or commit message.
 - Styling: plain CSS (CSS modules or one global file) driven by docs/orig_claude_design/tokens.css (copied into `src/styles/tokens.css`). No Tailwind, UI kit, or icon library; the three-line menu icon and any other icons are inline SVG.
 - Fonts: self-hosted through next/font (no runtime requests to Google Fonts).
-- No animation library, no date library (use Intl), no form library, no state library, no markdown pipeline unless the Roadmap log needs one (then pick one small, well-maintained option and say why).
-- Content (projects, roadmap items, log entries) lives in typed TypeScript or JSON files in the repo, not a CMS or database.
+- No animation library, no date library (use Intl), no form library, no state library, no markdown pipeline.
+- Content (projects, timeline entries) lives in typed TypeScript or JSON files in the repo, not a CMS or database.
 - Contact form: one server route that sends through a single email provider's HTTP API using fetch (no SDK), or a mailto fallback. Add a honeypot by hand.
   Rate limiting: an in-memory counter does not work on Vercel serverless (each request may hit a fresh instance), so it must not be relied on.
   Start with Vercel's firewall rules if the plan allows; if real spam arrives, add a shared counter (e.g. Upstash Redis REST API via fetch, no SDK).
