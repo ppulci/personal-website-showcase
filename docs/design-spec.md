@@ -1,6 +1,6 @@
 # Design spec
 
-Screenshots live in `docs/design/screenshots/`. Tokens live in `docs/design/tokens.css` (the app uses a copy in `src/styles/tokens.css`).
+Screenshots live in `docs/orig_claude_design/screenshots/`. Tokens live in `docs/orig_claude_design/tokens.css` (the app uses a copy in `src/styles/tokens.css`).
 Note: the screenshots were rendered without web fonts, so headings and body show a fallback serif and sans.
 The real fonts are Fraunces, Inter, and JetBrains Mono.
 
@@ -25,19 +25,21 @@ Order: header, hero, About, Now band, featured projects, experience list, footer
    On desktop the photo (340x420, rounded) sits to the right; on mobile it goes below the buttons at about 200px tall.
 2. **About:** heading on the left, two short paragraphs on the right (stacked on mobile). Keep it brief.
 3. **Now band:** full-width dark green band. Heading "Now", "Updated [date]" on the right, three columns
-   (Working on, Playing, Reading) with a thin rule above each, and a link "See what's coming up next" to `/roadmap`.
+   (Working on, Playing, Reading) with a thin rule above each and one 180px-tall image
+   under each label (files in `public/now/`), and a link "See what's coming up next" to `/roadmap`.
    Three columns on desktop, stacked on mobile, edge to edge.
 4. **Things I've built:** two project cards side by side (one column on mobile), plus an "All projects" link.
-5. **Where I've worked:** compact rows: dates (mono), role and company (serif), "The work" link to `/projects`.
-6. **Footer:** "fun fact: ..." (all lowercase to stay low-key, one picked at random on each page load; replaces the name and year in the mockups), GitHub, LinkedIn, Privacy Policy.
+5. **Where I've worked:** one row per job: dates (mono), then company (serif), role (accent) and a one-line summary, each on its own line. No links.
+6. **Footer:** "fun fact: ..." (all lowercase to stay low-key, one picked at random on each page load; replaces the name and year in the mockups), GitHub, LinkedIn, Privacy Policy,
+   and "© 2026 Peter Pulcini" (year of first publication) under those links (bottom right on desktop). Each fact ends with a "prove it." link to its source. Small (13px) and softened on purpose: present, never the star of the show.
 
 ## Projects (`/projects`)
 - Intro: mono label, page headline with one italic word, one line of intro.
-- Filter pills: All, Work, Personal, Mods, Open Source. Client-side filtering, one pill active at a time.
+- Filter pills: All, Personal, Mods, Open Source. Client-side filtering, one pill active at a time.
   On mobile the pills scroll horizontally in one row.
 - Project card: category and year (mono), title, one italic aside in accent color, a short story (what you wanted,
   what broke, what you'd change, outcome), tech tags, links (live demo, code, download, release notes).
-- Work entries use "The problem / What I did" and stay NDA-safe, with no links needed.
+- No work projects here: jobs are covered by the one-line summaries on Home.
 
 ## Roadmap (`/roadmap`)
 Top to bottom:

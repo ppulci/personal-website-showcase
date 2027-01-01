@@ -2,8 +2,8 @@
 
 @AGENTS.md
 
-You are building the owner's personal website from the design files in `docs/design/`.
-Read this file, then `docs/design-spec.md` and `docs/security-checklist.md`, then look at `docs/design/screenshots/`.
+You are building the owner's personal website from the design files in `docs/orig_claude_design/`.
+Read this file, then `docs/design-spec.md` and `docs/security-checklist.md`, then look at `docs/orig_claude_design/screenshots/`.
 
 ## What this site is
 A résumé-style personal brand site for a software developer. Its job is to show recruiters, hiring managers,
@@ -25,8 +25,8 @@ Suggested: keep Projects, Roadmap, and log posts as Markdown/MDX files in the re
 Nav labels: Home, Projects, Roadmap, Contact.
 
 ## Rules
-- Reproduce the screenshots closely: layout, spacing, type, color. Use `docs/design/tokens.css` as the source of truth for values.
-- The `.dc.html` files in `docs/design/source/` are reference only. They use a canvas format that will not run as a website.
+- Reproduce the screenshots closely: layout, spacing, type, color. Use `docs/orig_claude_design/tokens.css` as the source of truth for values.
+- The `.dc.html` files in `docs/orig_claude_design/source/` are reference only. They use a canvas format that will not run as a website.
   Read them for exact CSS values and structure; rebuild everything as real React components.
 - All copy in [square brackets] is placeholder. Do not invent real content, names, stats, projects, or testimonials.
   Keep placeholders obviously bracketed until the owner supplies real text.
@@ -47,7 +47,7 @@ Nav labels: Home, Projects, Roadmap, Contact.
 
 ## Dependency policy (goal: as few external dependencies as possible)
 - Allowed by default: next, react, react-dom, typescript, and the types they need. Everything else needs a one-line justification in the PR or commit message.
-- Styling: plain CSS (CSS modules or one global file) driven by docs/design/tokens.css (copied into `src/styles/tokens.css`). No Tailwind, UI kit, or icon library; the three-line menu icon and any other icons are inline SVG.
+- Styling: plain CSS (CSS modules or one global file) driven by docs/orig_claude_design/tokens.css (copied into `src/styles/tokens.css`). No Tailwind, UI kit, or icon library; the three-line menu icon and any other icons are inline SVG.
 - Fonts: self-hosted through next/font (no runtime requests to Google Fonts).
 - No animation library, no date library (use Intl), no form library, no state library, no markdown pipeline unless the Roadmap log needs one (then pick one small, well-maintained option and say why).
 - Content (projects, roadmap items, log entries) lives in typed TypeScript or JSON files in the repo, not a CMS or database.

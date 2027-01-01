@@ -6,11 +6,10 @@ import { ProjectCard } from "@/components/ProjectCard";
 import type { Project, ProjectCategory } from "@/content/types";
 import styles from "../subpage.module.css";
 
-const FILTERS = ["All", "Work", "Personal", "Mods", "Open Source"] as const;
+const FILTERS = ["All", "Personal", "Mods", "Open Source"] as const;
 type Filter = (typeof FILTERS)[number];
 
 const categoryFor: Record<Exclude<Filter, "All">, ProjectCategory> = {
-  Work: "Work",
   Personal: "Personal",
   Mods: "Mod",
   "Open Source": "Open Source",
